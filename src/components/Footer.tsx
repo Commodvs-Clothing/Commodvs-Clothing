@@ -111,7 +111,7 @@ export function Footer() {
                 to="/sample-quicksand"
                 className="underline-offset-4 hover:text-paper hover:underline"
               >
-                Sample homepage (Quicksand)
+                Sample homepage (Fredoka)
               </Link>
             </li>
           </ul>

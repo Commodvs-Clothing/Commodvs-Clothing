@@ -16,9 +16,11 @@
   the logo. Serif type appears only in the wordmark; everything else is
   Lexend Deca (Bang & Olufsen's BeoSupreme is licensed, Lexend Deca is
   their declared fallback), headlines and body at weight 400. Exception:
-  /sample-quicksand is a Quicksand font-sample homepage (same HomepageContent,
-  scoped body class, footer link) for comparison only; do not roll it out
-  sitewide without the user's verdict.
+  /sample-quicksand (path kept from the first sample) is a font-sample
+  homepage (same HomepageContent, scoped body class, footer link) for
+  comparison only. Quicksand led the first round; the sample now shows
+  Fredoka. Do not roll any candidate out sitewide without the user's
+  verdict, and reuse this same sample page for further candidates.
 - No inventory or product grid on the homepage, and no prices there.
 - Keep category menu definitions in src/data/navigation.ts and derive scoped
   catalog destinations from them so desktop and mobile links stay consistent.
