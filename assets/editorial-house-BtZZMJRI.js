@@ -1,0 +1,1 @@
+var e=`/Commodvs-Clothing/assets/editorial-house-BL5k3YlI.jpg`;export{e as t};
