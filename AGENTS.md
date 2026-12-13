@@ -15,7 +15,10 @@
 - The Cinzel COMMODVS wordmark with EST. MMXXIII is final. Do not redesign
   the logo. Serif type appears only in the wordmark; everything else is
   Lexend Deca (Bang & Olufsen's BeoSupreme is licensed, Lexend Deca is
-  their declared fallback), headlines and body at weight 400.
+  their declared fallback), headlines and body at weight 400. Exception:
+  /sample-quicksand is a Quicksand font-sample homepage (same HomepageContent,
+  scoped body class, footer link) for comparison only; do not roll it out
+  sitewide without the user's verdict.
 - No inventory or product grid on the homepage, and no prices there.
 - Keep category menu definitions in src/data/navigation.ts and derive scoped
   catalog destinations from them so desktop and mobile links stay consistent.
