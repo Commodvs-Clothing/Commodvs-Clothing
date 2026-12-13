@@ -36,9 +36,14 @@ jobs:
           cp snapshot/_shell.html snapshot/404.html
           # Static shells for known deep links so they return 200, not the
           # 404 shell, when shared or refreshed directly.
-          mkdir -p snapshot/sample-quicksand snapshot/pre-rebuild
-          cp snapshot/_shell.html snapshot/sample-quicksand/index.html
-          cp snapshot/_shell.html snapshot/pre-rebuild/index.html
+          for route in sample-quicksand pre-rebuild account checkout \
+            shop/new-in shop/women shop/men shop/outerwear shop/layering \
+            shop/imperial house/our-story house/philosophy house/journal \
+            house/contact house/shipping house/returns house/faqs \
+            house/privacy house/terms house/accessibility; do
+            mkdir -p "snapshot/$route"
+            cp snapshot/_shell.html "snapshot/$route/index.html"
+          done
           touch snapshot/.nojekyll
           rm -f snapshot/_headers
       # Publish to the gh-pages branch WITHOUT deleting anything. GitHub
@@ -66,13 +71,35 @@ jobs:
             git remote add origin "$REMOTE"
             cd ..
           fi
-          rsync -a snapshot/ publish/
           cd publish
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          cd ..
+          # Two-phase publish. Phase 1: assets and non-shell files only.
+          # Pages CDN edges propagate shells and assets independently; a
+          # browser that fetched a new shell before its hashed CSS/JS
+          # reached that edge got 404s and cached them (max-age=600),
+          # rendering the site unstyled or crashed for ten minutes.
+          # Publishing assets first and waiting lets every edge hold the
+          # chunks before any shell referencing them goes live.
+          rsync -a --exclude '*.html' snapshot/ publish/
+          cd publish
           git add -A
           if git diff --cached --quiet; then
-            echo "Snapshot unchanged, nothing to publish."
+            echo "Phase 1: assets unchanged."
+          else
+            git commit --quiet -m "Deploy ${SHA} assets from main"
+            git push --quiet origin gh-pages
+            echo "Phase 1: assets published, waiting for CDN propagation."
+            sleep 60
+          fi
+          cd ..
+          # Phase 2: shells (index, 404, route shells), still no deletes.
+          rsync -a snapshot/ publish/
+          cd publish
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Phase 2: shells unchanged, nothing to publish."
           else
             git commit --quiet -m "Deploy ${SHA} from main"
             git push --quiet origin gh-pages

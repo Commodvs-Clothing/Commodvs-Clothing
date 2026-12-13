@@ -3,7 +3,10 @@
 - This repository is the working repo and deploys to GitHub Pages on push to
   `main`: the workflow builds the SPA snapshot and publishes it to the
   `gh-pages` branch WITHOUT deleting old hashed assets (Pages caches shells
-  for 600s, so deleting chunks blanks anyone holding a stale shell). Do not
+  for 600s, so deleting chunks blanks anyone holding a stale shell), in two
+  phases: assets first, 60s CDN propagation wait, then shells (a shell that
+  reaches an edge before its chunks causes cached asset 404s and an
+  unstyled or crashed page). Do not
   switch back to actions/deploy-pages artifacts or add rsync --delete. It
   was imported from a Lovable project on 2026-12-09; Lovable syncs
   to a separate private repository, so pushes here do not sync back to
