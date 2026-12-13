@@ -131,7 +131,7 @@ function PreRebuild() {
                   className="aspect-[3/4] w-full object-cover"
                 />
               </div>
-              <h3 className="mt-5 text-2xl font-light">{t.title}</h3>
+              <h3 className="mt-5 text-2xl font-normal">{t.title}</h3>
               <span className="link-underline mt-2 inline-block">Discover</span>
             </Link>
           ))}
@@ -245,7 +245,7 @@ function PreRebuild() {
 
       <section className="bg-stone/50 px-6 py-20 text-center md:py-28">
         <h2 className="eyebrow">Letters from the House</h2>
-        <p className="mx-auto mt-5 max-w-md text-2xl font-light md:text-3xl">
+        <p className="mx-auto mt-5 max-w-md text-2xl font-normal md:text-3xl">
           Discover new collections, considered pieces and stories from COMMODVS.
         </p>
         <p className="mt-6 text-sm text-muted-foreground">

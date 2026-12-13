@@ -13,8 +13,9 @@
   presentation separate from generic product listings, using the existing
   shop destination and shared product components.
 - The Cinzel COMMODVS wordmark with EST. MMXXIII is final. Do not redesign
-  the logo. Serif type appears only in the wordmark; everything else is one
-  light grotesque sans.
+  the logo. Serif type appears only in the wordmark; everything else is
+  Lexend Deca (Bang & Olufsen's BeoSupreme is licensed, Lexend Deca is
+  their declared fallback), headlines and body at weight 400.
 - No inventory or product grid on the homepage, and no prices there.
 - Keep category menu definitions in src/data/navigation.ts and derive scoped
   catalog destinations from them so desktop and mobile links stay consistent.

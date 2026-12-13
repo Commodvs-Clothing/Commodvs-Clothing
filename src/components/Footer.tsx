@@ -109,8 +109,8 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="overflow-hidden pt-14" aria-hidden>
-          <p className="font-logo text-[13.5vw] font-semibold leading-[0.85] tracking-[0.08em] text-paper">
+        <div className="pt-14 [container-type:inline-size]" aria-hidden>
+          <p className="whitespace-nowrap font-logo text-[clamp(2.5rem,14cqw,13rem)] font-semibold leading-[0.95] tracking-[0.04em] text-paper">
             COMMODVS
           </p>
         </div>

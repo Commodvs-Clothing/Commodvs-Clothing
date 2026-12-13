@@ -124,7 +124,7 @@ export function Header() {
                     <>
                       <Button
                         variant="house"
-                        className="flex h-auto w-full justify-between px-0 py-5 text-left text-2xl font-light"
+                        className="flex h-auto w-full justify-between px-0 py-5 text-left text-2xl font-normal"
                         aria-expanded={expanded === item.slug}
                         aria-controls={`mobile-${item.slug}`}
                         onClick={() => setExpanded(expanded === item.slug ? null : item.slug)}
@@ -178,7 +178,7 @@ export function Header() {
                       to="/shop/$slug"
                       params={{ slug: item.slug }}
                       onClick={close}
-                      className="block py-5 text-2xl font-light"
+                      className="block py-5 text-2xl font-normal"
                     >
                       {item.label}
                     </Link>
