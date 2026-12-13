@@ -1,37 +1,132 @@
-import womenImage from "@/assets/t-knit.jpg";
-import menImage from "@/assets/t-tailoring.jpg";
-import accessoriesImage from "@/assets/t-leather.jpg";
+import womenImage from "@/assets/t-outerwear.jpg";
+import menImage from "@/assets/hero-imperial.jpg";
+import outerwearImage from "@/assets/season.jpg";
+import imperialImage from "@/assets/t-cashmere.jpg";
 
+// Category menu definitions live here (house rule). Every slug below is a
+// real shop destination defined in catalog.ts, and every destination has
+// products. Desktop and mobile navigation both derive from these lists.
 export const navItems = [
-  { label: "NEW ARRIVALS", slug: "new-arrivals" },
-  { label: "WOMEN", slug: "women" },
-  { label: "MEN", slug: "men" },
-  { label: "ACCESSORIES", slug: "accessories" },
-  { label: "IMPERIAL", slug: "imperial" },
+  { label: "New In", slug: "new-in" },
+  { label: "Women", slug: "women" },
+  { label: "Men", slug: "men" },
+  { label: "Outerwear", slug: "outerwear" },
+  { label: "Imperial", slug: "imperial" },
 ];
-export interface MenuLink { label: string; slug: string; house?: boolean }
-export interface MenuGroup { title: string; links: MenuLink[] }
-const slugify = (label: string) => label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const group = (scope: string, title: string, labels: string[]): MenuGroup => ({ title, links: labels.map(label => ({ label, slug: `${scope}-${slugify(label)}` })) });
-const featured = (scope: string): MenuGroup => group(scope, "NEW & FEATURED", ["New Arrivals", "Best Sellers", "Exclusive Pieces", "The Latest Collection", `Shop All ${scope === "women" ? "Women" : "Men"}`]);
-const house: MenuGroup = { title: "THE HOUSE", links: [{ label: "Explore Imperial", slug: "imperial" }, { label: "Editorial & Campaigns", slug: "journal", house: true }] };
-export const megaMenus: Record<string, { image: string; caption: string; groups: MenuGroup[] }> = {
-  women: { image: womenImage, caption: "The Women's Edit", groups: [
-    featured("women"),
-    group("women", "READY-TO-WEAR", ["View All Clothing", "Dresses", "Tops & Blouses", "Shirts", "T-Shirts", "Knitwear", "Sweaters & Cardigans", "Blazers", "Coats & Jackets", "Trousers", "Jeans", "Skirts", "Matching Sets"]),
-    group("women", "FOOTWEAR", ["View All Footwear", "Sneakers", "Loafers", "Flats", "Heels", "Boots", "Sandals"]),
-    group("women", "ACCESSORIES", ["View All Accessories", "Handbags", "Shoulder Bags", "Totes", "Small Leather Goods", "Belts", "Scarves", "Sunglasses", "Hats"]), house,
-  ] },
-  men: { image: menImage, caption: "The Men's Edit", groups: [
-    featured("men"),
-    group("men", "READY-TO-WEAR", ["View All Clothing", "Polo Shirts", "T-Shirts", "Shirts", "Oxford Shirts", "Knitwear", "Sweaters & Cardigans", "Sweatshirts", "Blazers", "Suits & Tailoring", "Coats & Jackets", "Trousers", "Jeans", "Shorts"]),
-    group("men", "FOOTWEAR", ["View All Footwear", "Sneakers", "Loafers", "Dress Shoes", "Boots", "Sandals"]),
-    group("men", "ACCESSORIES", ["View All Accessories", "Bags & Travel", "Leather Goods", "Belts", "Wallets", "Scarves", "Hats & Caps", "Sunglasses", "Ties"]), house,
-  ] },
-  accessories: { image: accessoriesImage, caption: "Leather & Accessories", groups: [
-    group("accessories", "BAGS", ["All Bags", "Totes", "Shoulder Bags", "Crossbody Bags", "Handbags", "Travel & Weekender Bags"]),
-    group("accessories", "LEATHER GOODS", ["Wallets", "Card Holders", "Belts", "Small Leather Accessories"]),
-    group("accessories", "FINISHING TOUCHES", ["Scarves", "Sunglasses", "Hats & Caps", "Jewellery", "Other Accessories"]),
-    { title: "DISCOVER", links: [{ label: "New Arrivals", slug: "accessories-new-arrivals" }, { label: "Exclusive Pieces", slug: "accessories-exclusive-pieces" }, { label: "Explore Imperial", slug: "imperial" }] },
-  ] },
+
+export interface MenuLink {
+  label: string;
+  slug: string;
+  house?: boolean;
+}
+export interface MenuGroup {
+  title: string;
+  links: MenuLink[];
+}
+
+const shop = (label: string, slug: string): MenuLink => ({ label, slug });
+const house = (label: string, slug: string): MenuLink => ({ label, slug, house: true });
+
+export const megaMenus: Record<
+  string,
+  { image: string; caption: string; alt: string; groups: MenuGroup[] }
+> = {
+  women: {
+    image: womenImage,
+    caption: "Women's Outerwear",
+    alt: "Woman wearing a long dark COMMODVS coat with a high collar",
+    groups: [
+      {
+        title: "Outerwear",
+        links: [
+          shop("All Women's Outerwear", "women-outerwear"),
+          shop("All Outerwear", "outerwear"),
+        ],
+      },
+      {
+        title: "The Layering Wardrobe",
+        links: [
+          shop("Knitwear", "knitwear"),
+          shop("Tailoring", "tailoring"),
+          shop("Shop All Women", "women"),
+        ],
+      },
+      {
+        title: "The House",
+        links: [house("Our Philosophy", "philosophy"), shop("Enter Imperial", "imperial")],
+      },
+    ],
+  },
+  men: {
+    image: menImage,
+    caption: "Men's Outerwear",
+    alt: "Man wearing a long camel COMMODVS overcoat over a suit",
+    groups: [
+      {
+        title: "Outerwear",
+        links: [shop("All Men's Outerwear", "men-outerwear"), shop("All Outerwear", "outerwear")],
+      },
+      {
+        title: "The Layering Wardrobe",
+        links: [
+          shop("Shirts and Polos", "shirts"),
+          shop("Tailoring", "tailoring"),
+          shop("Shop All Men", "men"),
+        ],
+      },
+      {
+        title: "The House",
+        links: [house("Our Philosophy", "philosophy"), shop("Enter Imperial", "imperial")],
+      },
+    ],
+  },
+  outerwear: {
+    image: outerwearImage,
+    caption: "Tailored for Sub-Zero",
+    alt: "Woman and man wearing long COMMODVS coats by the winter sea",
+    groups: [
+      {
+        title: "By Silhouette",
+        links: [
+          shop("Women's Coats", "women-outerwear"),
+          shop("Men's Coats", "men-outerwear"),
+          shop("All Signature Outerwear", "outerwear"),
+        ],
+      },
+      {
+        title: "Worn Underneath",
+        links: [shop("The Layering Wardrobe", "layering"), shop("New In", "new-in")],
+      },
+      {
+        title: "The House",
+        links: [
+          house("The Technical Standard", "philosophy"),
+          shop("Imperial Outerwear", "imperial-outerwear"),
+        ],
+      },
+    ],
+  },
+  imperial: {
+    image: imperialImage,
+    caption: "COMMODVS Imperial",
+    alt: "Portrait of a man wearing a brown Imperial cashmere roll neck",
+    groups: [
+      {
+        title: "Imperial",
+        links: [
+          shop("Enter Imperial", "imperial"),
+          shop("Imperial Outerwear", "imperial-outerwear"),
+          shop("Imperial Tailoring", "imperial-tailoring"),
+        ],
+      },
+      {
+        title: "Materials",
+        links: [shop("Fine Cashmere", "cashmere"), shop("Leather Goods", "leather")],
+      },
+      {
+        title: "The House",
+        links: [house("Our Story", "our-story"), house("Our Philosophy", "philosophy")],
+      },
+    ],
+  },
 };

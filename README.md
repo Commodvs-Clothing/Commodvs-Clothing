@@ -1,24 +1,40 @@
-# COMMODVS Clothing
+# COMMODVS
 
-Implement exactly the screenshot and nothing else
+The House of COMMODVS. Architectural, temperature-rated outerwear cut like
+tailoring, without the heritage markup. No arm patch, no bulky logo. The cut
+is the logo.
 
-This project was built with [Lovable](https://lovable.dev).
+COMMODVS is accessible luxury from $300 to $1,500, outerwear-led, with a
+layering wardrobe designed to sit under the coats. COMMODVS Imperial is the
+ultra-luxury branch above it: extra creative, very expensive, and a different
+experience by design.
 
-## Build with Lovable
+Live preview: https://commodvs-clothing.github.io/Commodvs-Clothing/
+Pre-rebuild archive: https://commodvs-clothing.github.io/Commodvs-Clothing/pre-rebuild
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/88b02c21-2d2f-4428-af4e-af2abe794156).
+## Status
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Preview only. Checkout, accounts and the mailing list are not connected, and
+prices and specifications in the catalogue are illustrative placeholders for
+the house to confirm before launch.
+
+The original site was created with Lovable and imported into this repository
+on 2026-12-09. This repository is the working repo and deploys to GitHub
+Pages on every push to `main`. Lovable itself syncs to a separate private
+repository, so Lovable edits do not appear here until they are copied across.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+TanStack Start, React 19, Vite, Tailwind CSS 4, Bun.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run test
+```
+
+Static Pages build, matching CI:
+
+```sh
+COMMODVS_SPA=1 COMMODVS_BASE=/Commodvs-Clothing/ bun run build
 ```

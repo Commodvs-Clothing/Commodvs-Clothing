@@ -1,42 +1,123 @@
 import { Link } from "@tanstack/react-router";
-import { Logo } from "./Logo";
-import { social } from "@/config/site";
+import { Newsletter } from "./Newsletter";
 
-const care: [string, string][] = [["Contact", "contact"], ["Shipping & Delivery", "shipping"], ["Returns", "returns"], ["FAQs", "faqs"]];
-const cols: [string, string][] = [["New Arrivals", "new-arrivals"], ["Imperial", "imperial"], ["Women", "women"], ["Men", "men"], ["Accessories", "accessories"]];
-const house: [string, string][] = [["Our Story", "our-story"], ["Philosophy", "philosophy"], ["Journal", "journal"]];
-const legal: [string, string][] = [["Privacy Policy", "privacy"], ["Terms of Service", "terms"], ["Accessibility", "accessibility"]];
+const shop: [string, string][] = [
+  ["New In", "new-in"],
+  ["Women", "women"],
+  ["Men", "men"],
+  ["Signature Outerwear", "outerwear"],
+  ["The Layering Wardrobe", "layering"],
+  ["COMMODVS Imperial", "imperial"],
+];
+const house: [string, string][] = [
+  ["Our Story", "our-story"],
+  ["Our Philosophy", "philosophy"],
+  ["Editorial and Campaigns", "journal"],
+];
+const care: [string, string][] = [
+  ["Client Service", "contact"],
+  ["Shipping and Delivery", "shipping"],
+  ["Returns", "returns"],
+  ["FAQs", "faqs"],
+];
+const legal: [string, string][] = [
+  ["Privacy Policy", "privacy"],
+  ["Terms of Service", "terms"],
+  ["Accessibility", "accessibility"],
+];
 
 function Col({ title, children }: { title: string; children: React.ReactNode }) {
-  return <div><h3 className="eyebrow mb-5 text-stone">{title}</h3><ul className="space-y-3 text-[0.8rem]">{children}</ul></div>;
+  return (
+    <div>
+      <h3 className="mb-5 text-base font-normal">{title}</h3>
+      <ul className="space-y-3 text-sm text-paper/70">{children}</ul>
+    </div>
+  );
 }
 
 export function Footer() {
   return (
     <footer className="bg-ink text-paper">
-      <div className="mx-auto max-w-[1600px] px-6 py-16 md:px-16 md:py-20">
-        <div className="mb-14"><Logo inverted /></div>
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-          <Col title="Customer Care">{care.map(([l, s]) => <li key={s}><Link to="/house/$slug" params={{ slug: s }} className="opacity-80 hover:opacity-100">{l}</Link></li>)}</Col>
-          <Col title="The Collections">{cols.map(([l, s]) => <li key={s}><Link to="/shop/$slug" params={{ slug: s }} className="opacity-80 hover:opacity-100">{l}</Link></li>)}</Col>
-          <Col title="The House">{house.map(([l, s]) => <li key={s}><Link to="/house/$slug" params={{ slug: s }} className="opacity-80 hover:opacity-100">{l}</Link></li>)}</Col>
-          <Col title="Follow">
-            <li><a href={social.instagram} className="opacity-80 hover:opacity-100">Instagram</a></li>
-            <li><a href={social.pinterest} className="opacity-80 hover:opacity-100">Pinterest</a></li>
-          </Col>
+      <div className="mx-auto max-w-[1600px] px-6 pt-20 md:px-16 md:pt-28">
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_2fr]">
+          <Newsletter />
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-3">
+            <Col title="Shop">
+              {shop.map(([label, slug]) => (
+                <li key={slug}>
+                  <Link
+                    to="/shop/$slug"
+                    params={{ slug }}
+                    className="underline-offset-4 hover:text-paper hover:underline"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </Col>
+            <Col title="The House">
+              {house.map(([label, slug]) => (
+                <li key={slug}>
+                  <Link
+                    to="/house/$slug"
+                    params={{ slug }}
+                    className="underline-offset-4 hover:text-paper hover:underline"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </Col>
+            <Col title="Client Care">
+              {care.map(([label, slug]) => (
+                <li key={slug}>
+                  <Link
+                    to="/house/$slug"
+                    params={{ slug }}
+                    className="underline-offset-4 hover:text-paper hover:underline"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </Col>
+          </div>
         </div>
-        <div className="mt-16 flex flex-col gap-6 border-t border-paper/15 pt-8 text-[0.7rem] md:flex-row md:items-center md:justify-between">
-          <label className="flex items-center gap-3 opacity-80">
-            <span className="eyebrow">Ship to</span>
-            <select aria-label="Country and currency" className="bg-transparent outline-none" defaultValue="CA">
-              <option value="CA" className="text-ink">Canada (CAD $)</option>
-            </select>
-          </label>
-          <ul className="flex flex-wrap gap-6 opacity-70">
-            {legal.map(([l, s]) => <li key={s}><Link to="/house/$slug" params={{ slug: s }} className="hover:opacity-100">{l}</Link></li>)}
-            <li>© {new Date().getFullYear()} COMMODVS</li>
+
+        <div className="mt-20 flex flex-col gap-5 border-t border-paper/15 pt-8 text-sm text-paper/70 md:flex-row md:items-center md:justify-between">
+          <p>Canada | English | CAD</p>
+          <ul className="flex flex-wrap gap-x-7 gap-y-3">
+            {legal.map(([label, slug]) => (
+              <li key={slug}>
+                <Link
+                  to="/house/$slug"
+                  params={{ slug }}
+                  className="underline-offset-4 hover:text-paper hover:underline"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                to="/pre-rebuild"
+                className="underline-offset-4 hover:text-paper hover:underline"
+              >
+                Pre-rebuild archive
+              </Link>
+            </li>
           </ul>
         </div>
+
+        <div className="overflow-hidden pt-14" aria-hidden>
+          <p className="font-logo text-[13.5vw] font-semibold leading-[0.85] tracking-[0.08em] text-paper">
+            COMMODVS
+          </p>
+        </div>
+        <p className="pb-8 pt-6 text-xs text-paper/50">
+          © {new Date().getFullYear()} The House of COMMODVS. Preview site, prices and
+          specifications are illustrative.
+        </p>
       </div>
     </footer>
   );

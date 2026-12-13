@@ -1,40 +1,127 @@
 import { describe, expect, it } from "vitest";
-import { allProducts, catalog, matchesMenuCategory, shopPages } from "@/data/catalog";
-import { megaMenus } from "@/data/navigation";
-import { campaignOverlapsHeader } from "@/lib/campaign-header";
+import { allProducts, catalog, searchCatalog, shopPages } from "@/data/catalog";
+import { megaMenus, navItems } from "@/data/navigation";
+import { sanitizeCart } from "@/lib/store";
 
-describe("Unified house catalog", () => {
-  it("preserves all eight products, with four house and four Imperial pieces", () => {
-    expect(allProducts).toHaveLength(8);
-    expect(catalog.house).toHaveLength(4);
+describe("COMMODVS catalogue after the design reset", () => {
+  it("preserves original product IDs and adds signature outerwear", () => {
+    const ids = allProducts.map((p) => p.id);
+    for (const id of [
+      "cl-signature-polo",
+      "cl-oxford-shirt",
+      "cl-fine-gauge-knit",
+      "cl-everyday-trouser",
+      "im-cashmere-overcoat",
+      "im-double-breasted-blazer",
+      "im-cashmere-crewneck",
+      "im-leather-weekender",
+      "cl-column-coat",
+      "cl-atelier-overcoat",
+    ]) {
+      expect(ids).toContain(id);
+    }
+    expect(catalog.house).toHaveLength(8);
     expect(catalog.imperial).toHaveLength(4);
-    expect(allProducts.map(p => p.id)).toContain("cl-signature-polo");
-    expect(allProducts.map(p => p.id)).toContain("im-leather-weekender");
   });
-  it("includes both former everyday and premium pieces in main browsing", () => {
-    const page = shopPages["house"];
-    expect(page).toBeDefined();
-    expect(page ? allProducts.filter(page.filter).length : 0).toBe(8);
-  });
-  it("keeps Imperial exclusive to its four products", () => {
-    const page = shopPages["imperial"];
-    expect(page ? allProducts.filter(page.filter).map(p => p.collection) : []).toEqual(["imperial", "imperial", "imperial", "imperial"]);
-  });
-  it("creates a real destination for every menu shopping link", () => {
-    for (const menu of Object.values(megaMenus)) for (const group of menu.groups) for (const link of group.links) {
-      if (!link.house) expect(shopPages[link.slug]).toBeDefined();
+
+  it("keeps the main line in the $300 to $1,500 band", () => {
+    for (const p of catalog.house) {
+      expect(p.price).toBeGreaterThanOrEqual(300);
+      expect(p.price).toBeLessThanOrEqual(1500);
     }
   });
-  it("keeps menswear out of women's category results", () => {
-    const polo = allProducts.find(p => p.id === "cl-signature-polo");
-    expect(polo && matchesMenuCategory(polo, "women", "The Latest Collection")).toBe(false);
+
+  it("keeps Imperial clearly above the main line", () => {
+    for (const p of catalog.imperial) {
+      expect(p.price).toBeGreaterThan(1500);
+    }
+  });
+
+  it("excludes Imperial from the house collection and gender pages", () => {
+    for (const slug of ["house", "women", "men", "outerwear", "new-in", "layering"]) {
+      const page = shopPages[slug];
+      expect(page).toBeDefined();
+      const results = allProducts.filter(page!.filter);
+      expect(results.length).toBeGreaterThan(0);
+      expect(results.every((p) => p.collection === "house")).toBe(true);
+    }
+  });
+
+  it("keeps Imperial exclusive to Imperial destinations", () => {
+    for (const slug of ["imperial", "imperial-outerwear", "cashmere", "leather"]) {
+      const page = shopPages[slug];
+      expect(page).toBeDefined();
+      const results = allProducts.filter(page!.filter);
+      expect(results.length).toBeGreaterThan(0);
+      expect(results.every((p) => p.collection === "imperial")).toBe(true);
+    }
+  });
+
+  it("gives every navigation destination real products", () => {
+    for (const item of navItems) {
+      const page = shopPages[item.slug];
+      expect(page, item.slug).toBeDefined();
+      expect(allProducts.filter(page!.filter).length, item.slug).toBeGreaterThan(0);
+    }
+    for (const menu of Object.values(megaMenus)) {
+      for (const group of menu.groups) {
+        for (const link of group.links) {
+          if (link.house) continue;
+          const page = shopPages[link.slug];
+          expect(page, link.slug).toBeDefined();
+          expect(allProducts.filter(page!.filter).length, link.slug).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("has men's and women's signature outerwear", () => {
+    expect(allProducts.filter(shopPages["men-outerwear"]!.filter).length).toBeGreaterThan(0);
+    expect(allProducts.filter(shopPages["women-outerwear"]!.filter).length).toBeGreaterThan(0);
   });
 });
-describe("Campaign header boundary", () => {
-  it("uses white campaign appearance while the hero extends below the header", () => {
-    expect(campaignOverlapsHeader(-300, 400, 130)).toBe(true);
+
+describe("Search", () => {
+  it("does not match women when searching men", () => {
+    const results = searchCatalog("men");
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.every((p) => p.gender !== "women")).toBe(true);
   });
-  it("uses solid appearance when the hero bottom reaches the header bottom", () => {
-    expect(campaignOverlapsHeader(-600, 130, 130)).toBe(false);
+
+  it("narrows on multi-word queries", () => {
+    const results = searchCatalog("women coat");
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.every((p) => p.gender === "women")).toBe(true);
+    expect(searchCatalog("women blazer")).toHaveLength(0);
+  });
+
+  it("finds coats by synonym", () => {
+    expect(searchCatalog("coat").length).toBeGreaterThan(0);
+  });
+});
+
+describe("Cart storage validation", () => {
+  it("drops invalid lines and merges duplicates", () => {
+    const cart = sanitizeCart([
+      { productId: "cl-signature-polo", size: "M", colour: "Navy", qty: 1 },
+      { productId: "cl-signature-polo", size: "M", colour: "Navy", qty: 2 },
+      { productId: "cl-signature-polo", size: "XXL", colour: "Navy", qty: 1 },
+      { productId: "cl-signature-polo", size: "M", colour: "Pink", qty: 1 },
+      { productId: "missing", size: "M", colour: "Navy", qty: 1 },
+      { productId: "cl-oxford-shirt", size: "M", colour: "White", qty: Number.NaN },
+      { productId: "cl-oxford-shirt", size: "M", colour: "White", qty: -3 },
+      { productId: "cl-oxford-shirt", size: "M", colour: "White", qty: 2.9 },
+      "garbage",
+      null,
+    ]);
+    expect(cart).toEqual([
+      { productId: "cl-signature-polo", size: "M", colour: "Navy", qty: 3 },
+      { productId: "cl-oxford-shirt", size: "M", colour: "White", qty: 2 },
+    ]);
+  });
+
+  it("rejects non-array storage", () => {
+    expect(sanitizeCart({})).toEqual([]);
+    expect(sanitizeCart("[]")).toEqual([]);
   });
 });

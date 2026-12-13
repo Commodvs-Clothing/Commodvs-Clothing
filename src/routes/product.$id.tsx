@@ -10,9 +10,9 @@ export const Route = createFileRoute("/product/$id")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.name} — COMMODVS` : "Product — COMMODVS" },
+      { title: loaderData ? `${loaderData.name} | COMMODVS` : "Product | COMMODVS" },
       { name: "description", content: loaderData?.description ?? "COMMODVS" },
-      { property: "og:title", content: loaderData ? `${loaderData.name} — COMMODVS` : "COMMODVS" },
+      { property: "og:title", content: loaderData ? `${loaderData.name} | COMMODVS` : "COMMODVS" },
       { property: "og:description", content: loaderData?.description ?? "COMMODVS" },
       { property: "og:type", content: "product" },
       { name: "twitter:card", content: "summary_large_image" },

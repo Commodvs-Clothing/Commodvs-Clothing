@@ -1,16 +1,33 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+# COMMODVS house rules
 
-- Keep category menu definitions in src/data/navigation.ts and derive scoped catalog destinations from them so desktop and mobile links stay consistent.
-- Treat house and imperial as catalog classifications, preserve product IDs for cart compatibility, and serve legacy Classic bookmarks as the unified collection.
-- Determine homepage header appearance from measured header/hero geometry and intersection observation; keep non-home pages solid and share measured height with the campaign overlap.
-- Keep Imperial editorial presentation separate from generic product listings, using the existing shop destination and shared product components.
-- Keep shopping context identity in a dependency-light module separate from catalog-dependent provider logic so preview hot updates cannot disconnect existing consumers.
+- This repository is the working repo and deploys to GitHub Pages on push to
+  `main`. It was imported from a Lovable project on 2026-12-09; Lovable syncs
+  to a separate private repository, so pushes here do not sync back to
+  Lovable and Lovable edits do not land here automatically.
+- Brand: accessible luxury $300 to $1,500, outerwear-led, between Moncler and
+  Zara, not fast fashion. "True luxury craft without the heritage markup."
+  No loud arm patches or bulky logos; architectural blazer-like silhouettes
+  over suit or evening wear; hyper-technical specs stated plainly.
+- COMMODVS Imperial is the ultra-luxury branch above the main line: extra
+  creative, very expensive, a different experience. Keep its editorial
+  presentation separate from generic product listings, using the existing
+  shop destination and shared product components.
+- The Cinzel COMMODVS wordmark with EST. MMXXIII is final. Do not redesign
+  the logo. Serif type appears only in the wordmark; everything else is one
+  light grotesque sans.
+- No inventory or product grid on the homepage, and no prices there.
+- Keep category menu definitions in src/data/navigation.ts and derive scoped
+  catalog destinations from them so desktop and mobile links stay consistent.
+  Every navigation destination must have real products.
+- Treat house and imperial as catalog classifications, preserve product IDs
+  for cart compatibility, and keep legacy Classic bookmarks working as the
+  main collection. Imperial appears only through Imperial destinations;
+  gender and category pages show the main line.
+- Header is solid white with navigation left and the wordmark centred. It is
+  not transparent over the hero.
+- Keep shopping context identity in a dependency-light module separate from
+  catalog-dependent provider logic so preview hot updates cannot disconnect
+  existing consumers.
+- No em dashes in user-facing copy. Real existing photos only, no AI images.
+- Prices and specifications are illustrative until the house confirms them.
+  Do not present unconfirmed shipping, returns or legal policy as final.

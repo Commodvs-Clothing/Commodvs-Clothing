@@ -1,4 +1,7 @@
-// Illustrative sample catalogue. Replace with verified product data from a commerce provider later.
+// Illustrative sample catalogue. Prices, specifications and product details
+// are placeholders for COMMODVS to confirm before any commercial launch.
+// Main line sits in the $300 to $1,500 accessible luxury band. Imperial sits
+// clearly above it. Product IDs are preserved for cart compatibility.
 import polo from "@/assets/p-polo.jpg";
 import oxford from "@/assets/p-oxford.jpg";
 import knit from "@/assets/p-knit.jpg";
@@ -13,74 +16,276 @@ import tKnit from "@/assets/t-knit.jpg";
 import tOuterwear from "@/assets/t-outerwear.jpg";
 import tCashmere from "@/assets/t-cashmere.jpg";
 import tLeather from "@/assets/t-leather.jpg";
-import heroHouse from "@/assets/hero-classic.jpg";
-import { megaMenus } from "./navigation";
+import heroHouse from "@/assets/season.jpg";
 import heroImperial from "@/assets/hero-imperial.jpg";
 
 export type CollectionId = "house" | "imperial";
 export type Gender = "women" | "men" | "unisex";
 
-export interface Colour { name: string; swatch: string } // swatch: CSS colour for display only
+export interface Colour {
+  name: string;
+  swatch: string;
+}
 export interface Product {
   id: string;
   name: string;
-  price: number; // CAD
+  price: number; // CAD, illustrative
   collection: CollectionId;
-  category: string; // category slug
+  category: string;
   gender: Gender;
   description: string;
+  /** Illustrative technical standard, to be confirmed with real testing. */
+  spec?: string;
   images: string[];
+  imageAlt: string;
   sizes: string[];
   colours: Colour[];
-  inventory: number | null; // placeholder until real stock data is connected
-  labels?: ("NEW" | "EXCLUSIVE")[];
+  inventory: number | null;
+  labels?: ("New" | "Imperial")[];
   isNew?: boolean;
 }
 
 const house: Product[] = [
-  { id: "cl-signature-polo", name: "The Signature Cotton Polo", price: 110, collection: "house", category: "polo", gender: "men",
-    description: "A clean, everyday polo with a structured collar and a relaxed, considered fit.",
-    images: [polo, tPolo], sizes: ["XS", "S", "M", "L", "XL"],
-    colours: [{ name: "Navy", swatch: "#1f2a44" }, { name: "White", swatch: "#f4f2ec" }, { name: "Stone", swatch: "#d8d1c5" }],
-    inventory: null, labels: ["NEW"], isNew: true },
-  { id: "cl-oxford-shirt", name: "The Oxford Shirt", price: 145, collection: "house", category: "shirts", gender: "men",
-    description: "A button-down Oxford shirt designed to move easily between the office and the weekend.",
-    images: [oxford, tTailoring], sizes: ["S", "M", "L", "XL"],
-    colours: [{ name: "White", swatch: "#f7f7f5" }, { name: "Pale Blue", swatch: "#c9d6e4" }],
-    inventory: null },
-  { id: "cl-fine-gauge-knit", name: "The Fine-Gauge Knit", price: 195, collection: "house", category: "knitwear", gender: "women",
-    description: "A lightweight crewneck knit with a soft hand, made for layering through the seasons.",
-    images: [knit, tKnit], sizes: ["XS", "S", "M", "L"],
-    colours: [{ name: "Oatmeal", swatch: "#d9cbb4" }, { name: "Ivory", swatch: "#f2ede2" }, { name: "Charcoal", swatch: "#3b3b3b" }],
-    inventory: null, labels: ["NEW"], isNew: true },
-  { id: "cl-everyday-trouser", name: "The Everyday Tailored Trouser", price: 210, collection: "house", category: "tailoring", gender: "women",
-    description: "A pleated, straight-leg trouser with a clean drape and an easy, polished finish.",
-    images: [trouser, tTailoring], sizes: ["24", "26", "28", "30", "32"],
-    colours: [{ name: "Stone", swatch: "#c9bba3" }, { name: "Charcoal", swatch: "#3b3b3b" }],
-    inventory: null },
+  {
+    id: "cl-column-coat",
+    name: "The Column Coat",
+    price: 1250,
+    collection: "house",
+    category: "outerwear",
+    gender: "women",
+    description:
+      "A floor-skimming architectural coat with a high collar and a clean, unbroken line. Cut to sit over tailoring or evening wear, with no patch and no visible logo. The silhouette does the speaking.",
+    spec: "Illustrative standard: windproof membrane, rated to -25°C, concealed vents for heated interiors.",
+    images: [tOuterwear, overcoat],
+    imageAlt: "Woman wearing the long dark Column Coat with a high collar",
+    sizes: ["XS", "S", "M", "L"],
+    colours: [
+      { name: "Charcoal", swatch: "#2f2f2f" },
+      { name: "Camel", swatch: "#b88a5a" },
+    ],
+    inventory: null,
+    labels: ["New"],
+    isNew: true,
+  },
+  {
+    id: "cl-atelier-overcoat",
+    name: "The Atelier Overcoat",
+    price: 1350,
+    collection: "house",
+    category: "outerwear",
+    gender: "men",
+    description:
+      "A long overcoat cut like a blazer and built like equipment. Structured shoulder, generous lapel, room for a suit beneath. True luxury craft without the heritage markup.",
+    spec: "Illustrative standard: windproof membrane, rated to -20°C, breathable back vent for the subway commute.",
+    images: [heroImperial, blazer],
+    imageAlt: "Man wearing the long camel Atelier Overcoat over a suit",
+    sizes: ["38", "40", "42", "44", "46"],
+    colours: [
+      { name: "Camel", swatch: "#b88a5a" },
+      { name: "Charcoal", swatch: "#363636" },
+    ],
+    inventory: null,
+    labels: ["New"],
+    isNew: true,
+  },
+  {
+    id: "cl-belted-storm-coat",
+    name: "The Belted Storm Coat",
+    price: 980,
+    collection: "house",
+    category: "outerwear",
+    gender: "women",
+    description:
+      "A belted trans-seasonal coat for wet cold and changing weather. Tailored through the waist, sealed against wind, and quiet in every detail.",
+    spec: "Illustrative standard: water resistant shell, rated to -10°C, vented lining for temperature swings.",
+    images: [heroHouse, overcoat],
+    imageAlt: "Woman and man wearing long COMMODVS coats by the winter sea",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colours: [
+      { name: "Stone", swatch: "#c9bba3" },
+      { name: "Black", swatch: "#151515" },
+    ],
+    inventory: null,
+    isNew: true,
+  },
+  {
+    id: "cl-tailored-shell",
+    name: "The Tailored Shell",
+    price: 890,
+    collection: "house",
+    category: "outerwear",
+    gender: "men",
+    description:
+      "A blazer-like shell for the months between seasons. Architectural lines, technical cloth, and enough structure to wear over a shirt and tie or a knit.",
+    spec: "Illustrative standard: windproof, water resistant, breathable vents for heated transit.",
+    images: [tTailoring, blazer],
+    imageAlt: "Man wearing a tailored COMMODVS jacket with trousers",
+    sizes: ["S", "M", "L", "XL"],
+    colours: [
+      { name: "Grey", swatch: "#8a8a86" },
+      { name: "Navy", swatch: "#1d2333" },
+    ],
+    inventory: null,
+    isNew: true,
+  },
+  {
+    id: "cl-fine-gauge-knit",
+    name: "The Fine-Gauge Knit",
+    price: 480,
+    collection: "house",
+    category: "knitwear",
+    gender: "women",
+    description:
+      "A fine knit made to layer under a coat without bulk. Soft against the skin, clean at the collar, and cut with the same discipline as the outerwear above it.",
+    images: [knit, tKnit],
+    imageAlt: "Cream fine-gauge COMMODVS knitwear",
+    sizes: ["XS", "S", "M", "L"],
+    colours: [
+      { name: "Oatmeal", swatch: "#d9cbb4" },
+      { name: "Ivory", swatch: "#f2ede2" },
+      { name: "Charcoal", swatch: "#3b3b3b" },
+    ],
+    inventory: null,
+    labels: ["New"],
+    isNew: true,
+  },
+  {
+    id: "cl-everyday-trouser",
+    name: "The Tailored Trouser",
+    price: 420,
+    collection: "house",
+    category: "tailoring",
+    gender: "women",
+    description:
+      "A pleated, straight-leg trouser with a clean drape. Part of the layering wardrobe the coats were designed to be worn over.",
+    images: [trouser, tTailoring],
+    imageAlt: "Stone tailored COMMODVS trousers",
+    sizes: ["24", "26", "28", "30", "32"],
+    colours: [
+      { name: "Stone", swatch: "#c9bba3" },
+      { name: "Charcoal", swatch: "#3b3b3b" },
+    ],
+    inventory: null,
+  },
+  {
+    id: "cl-signature-polo",
+    name: "The Signature Polo",
+    price: 340,
+    collection: "house",
+    category: "polo",
+    gender: "men",
+    description:
+      "A structured polo with a firm collar and a considered fit. No crest, no patch, nothing to announce itself but the cut.",
+    images: [polo, tPolo],
+    imageAlt: "Navy COMMODVS signature polo shirt",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colours: [
+      { name: "Navy", swatch: "#1f2a44" },
+      { name: "White", swatch: "#f4f2ec" },
+      { name: "Stone", swatch: "#d8d1c5" },
+    ],
+    inventory: null,
+    labels: ["New"],
+    isNew: true,
+  },
+  {
+    id: "cl-oxford-shirt",
+    name: "The Oxford Shirt",
+    price: 360,
+    collection: "house",
+    category: "shirts",
+    gender: "men",
+    description:
+      "A button-down Oxford cut to move between the office, the evening, and the coat thrown over both.",
+    images: [oxford, tTailoring],
+    imageAlt: "COMMODVS Oxford shirt",
+    sizes: ["S", "M", "L", "XL"],
+    colours: [
+      { name: "White", swatch: "#f7f7f5" },
+      { name: "Pale Blue", swatch: "#c9d6e4" },
+    ],
+    inventory: null,
+  },
 ];
 
 const imperial: Product[] = [
-  { id: "im-cashmere-overcoat", name: "The Cashmere Overcoat", price: 1450, collection: "imperial", category: "outerwear", gender: "women",
-    description: "A long, belted overcoat with a softly structured shoulder and a generous lapel.",
-    images: [overcoat, tOuterwear], sizes: ["XS", "S", "M", "L"],
-    colours: [{ name: "Camel", swatch: "#b88a5a" }, { name: "Charcoal", swatch: "#2f2f2f" }],
-    inventory: null, labels: ["EXCLUSIVE"], isNew: true },
-  { id: "im-double-breasted-blazer", name: "The Double-Breasted Wool Blazer", price: 1100, collection: "imperial", category: "tailoring", gender: "men",
-    description: "A peak-lapel, double-breasted blazer cut for a strong, elegant silhouette.",
-    images: [blazer, heroImperial], sizes: ["38", "40", "42", "44", "46"],
-    colours: [{ name: "Charcoal", swatch: "#363636" }, { name: "Navy", swatch: "#1d2333" }],
-    inventory: null },
-  { id: "im-cashmere-crewneck", name: "The Cashmere Crewneck", price: 680, collection: "imperial", category: "cashmere", gender: "men",
-    description: "A dense, refined crewneck with a close rib finish at the collar, cuffs and hem.",
-    images: [crewneck, tCashmere], sizes: ["S", "M", "L", "XL"],
-    colours: [{ name: "Chocolate", swatch: "#4a3326" }, { name: "Camel", swatch: "#b88a5a" }, { name: "Black", swatch: "#151515" }],
-    inventory: null, isNew: true },
-  { id: "im-leather-weekender", name: "The Italian Leather Weekender", price: 890, collection: "imperial", category: "leather", gender: "unisex",
-    description: "A structured weekender with rolled handles and a detachable shoulder strap.",
-    images: [weekender, tLeather], sizes: ["One Size"],
+  {
+    id: "im-cashmere-overcoat",
+    name: "The Imperial Cashmere Overcoat",
+    price: 3900,
+    collection: "imperial",
+    category: "outerwear",
+    gender: "women",
+    description:
+      "Imperial is where the house is extra creative. A sculptural cashmere overcoat, belted and floor-skimming, made in small numbers and priced for what it is.",
+    spec: "Illustrative standard: double-faced cashmere, hand-finished seams, made to order sizing on request.",
+    images: [overcoat, tOuterwear],
+    imageAlt: "Camel Imperial cashmere overcoat with a belt",
+    sizes: ["XS", "S", "M", "L"],
+    colours: [
+      { name: "Camel", swatch: "#b88a5a" },
+      { name: "Charcoal", swatch: "#2f2f2f" },
+    ],
+    inventory: null,
+    labels: ["Imperial"],
+    isNew: true,
+  },
+  {
+    id: "im-double-breasted-blazer",
+    name: "The Imperial Double-Breasted Blazer",
+    price: 2450,
+    collection: "imperial",
+    category: "tailoring",
+    gender: "men",
+    description:
+      "A peak-lapel, double-breasted blazer with a strong, ceremonial silhouette. Imperial tailoring, without restraint and without apology.",
+    images: [blazer, heroImperial],
+    imageAlt: "Charcoal Imperial double-breasted blazer",
+    sizes: ["38", "40", "42", "44", "46"],
+    colours: [
+      { name: "Charcoal", swatch: "#363636" },
+      { name: "Navy", swatch: "#1d2333" },
+    ],
+    inventory: null,
+    labels: ["Imperial"],
+  },
+  {
+    id: "im-cashmere-crewneck",
+    name: "The Imperial Cashmere Roll Neck",
+    price: 1850,
+    collection: "imperial",
+    category: "cashmere",
+    gender: "men",
+    description:
+      "Dense cashmere with a close rib at the collar, cuffs and hem. An Imperial staple, made to be kept.",
+    images: [tCashmere, crewneck],
+    imageAlt: "Man wearing a brown Imperial cashmere roll neck",
+    sizes: ["S", "M", "L", "XL"],
+    colours: [
+      { name: "Chocolate", swatch: "#4a3326" },
+      { name: "Camel", swatch: "#b88a5a" },
+      { name: "Black", swatch: "#151515" },
+    ],
+    inventory: null,
+    labels: ["Imperial"],
+    isNew: true,
+  },
+  {
+    id: "im-leather-weekender",
+    name: "The Imperial Leather Weekender",
+    price: 2650,
+    collection: "imperial",
+    category: "leather",
+    gender: "unisex",
+    description:
+      "A structured weekender in Italian leather with rolled handles and a detachable strap. Carried, not advertised.",
+    images: [weekender, tLeather],
+    imageAlt: "Espresso Imperial leather weekender bag",
+    sizes: ["One Size"],
     colours: [{ name: "Espresso", swatch: "#3e2a1f" }],
-    inventory: null, labels: ["EXCLUSIVE"] },
+    inventory: null,
+    labels: ["Imperial"],
+  },
 ];
 
 export const catalog: Record<CollectionId, Product[]> = { house, imperial };
@@ -93,97 +298,251 @@ export interface CollectionContent {
   headline: string;
   copy: string;
   primaryCta: { label: string; slug: string };
-  secondaryCta: { label: string; slug: string };
   heroImage: string;
-  tone: "light" | "dark";
-  tiles: { title: string; slug: string; image: string }[];
-  categoryList: string[];
+  heroAlt: string;
+  tiles: { title: string; slug: string; image: string; alt: string }[];
 }
 
 export const collections: Record<CollectionId, CollectionContent> = {
   house: {
-    id: "house", title: "COMMODVS", headline: "The Art of Everyday.",
-    copy: "Considered essentials. Enduring style. Designed to be worn beyond the season.",
-    primaryCta: { label: "EXPLORE THE COLLECTION", slug: "house" },
-    secondaryCta: { label: "EXPLORE THE COLLECTION", slug: "house" },
-    heroImage: heroHouse, tone: "light",
+    id: "house",
+    title: "COMMODVS",
+    headline: "Tailored for sub-zero.",
+    copy: "Architectural outerwear with hyper-technical standards, cut to work over a suit or evening wear. No arm patch. No bulky logo. The cut is the logo.",
+    primaryCta: { label: "Discover Outerwear", slug: "outerwear" },
+    heroImage: heroHouse,
+    heroAlt: "Woman and man wearing long COMMODVS coats by the winter sea",
     tiles: [
-      { title: "The Polo", slug: "polo", image: tPolo },
-      { title: "Essential Knitwear", slug: "knitwear", image: tKnit },
-      { title: "Everyday Tailoring", slug: "tailoring", image: tTailoring },
+      {
+        title: "Women's Outerwear",
+        slug: "women-outerwear",
+        image: tOuterwear,
+        alt: "Woman wearing a long dark COMMODVS coat",
+      },
+      {
+        title: "Men's Outerwear",
+        slug: "men-outerwear",
+        image: heroImperial,
+        alt: "Man wearing a long camel COMMODVS overcoat over a suit",
+      },
+      {
+        title: "The Layering Wardrobe",
+        slug: "layering",
+        image: tKnit,
+        alt: "Woman wearing cream COMMODVS knitwear",
+      },
     ],
-    categoryList: ["Polo shirts", "Oxford shirts", "T-shirts", "Knitwear", "Tailored trousers", "Everyday accessories"],
   },
   imperial: {
-    id: "imperial", title: "COMMODVS IMPERIAL", headline: "An Exceptional Expression.",
-    copy: "Reserved for the extraordinary. A considered collection of exceptional materials, refined silhouettes and enduring design.",
-    primaryCta: { label: "DISCOVER IMPERIAL", slug: "imperial" },
-    secondaryCta: { label: "EXPLORE THE COLLECTION", slug: "imperial" },
-    heroImage: heroImperial, tone: "dark",
+    id: "imperial",
+    title: "COMMODVS Imperial",
+    headline: "The house, without restraint.",
+    copy: "Imperial is the ultra-luxury branch of COMMODVS. A different experience, where the house is extra creative and the price reflects it.",
+    primaryCta: { label: "Enter Imperial", slug: "imperial" },
+    heroImage: heroImperial,
+    heroAlt: "Man wearing a long camel Imperial overcoat in a marble hall",
     tiles: [
-      { title: "The Outerwear Collection", slug: "outerwear", image: tOuterwear },
-      { title: "Fine Cashmere", slug: "cashmere", image: tCashmere },
-      { title: "Leather & Accessories", slug: "leather", image: tLeather },
+      {
+        title: "Imperial Outerwear",
+        slug: "imperial-outerwear",
+        image: tOuterwear,
+        alt: "Woman wearing a sculptural dark Imperial coat",
+      },
+      {
+        title: "Fine Cashmere",
+        slug: "cashmere",
+        image: tCashmere,
+        alt: "Man wearing a brown Imperial cashmere roll neck",
+      },
+      {
+        title: "Leather Goods",
+        slug: "leather",
+        image: tLeather,
+        alt: "Imperial leather goods",
+      },
     ],
-    categoryList: ["Cashmere & fine knitwear", "Tailored coats", "Double-breasted blazers", "Premium leather goods", "Silk scarves", "Limited pieces"],
   },
 };
 
-// Shop destinations. Each slug maps to a title and a product filter.
-export const shopPages: Record<string, { title: string; eyebrow: string; filter: (p: Product) => boolean }> = {
-  "new-arrivals": { title: "New Arrivals", eyebrow: "The Season", filter: (p) => !!p.isNew },
-  women: { title: "Women", eyebrow: "The House", filter: (p) => p.gender === "women" || p.gender === "unisex" },
-  men: { title: "Men", eyebrow: "The House", filter: (p) => p.gender === "men" || p.gender === "unisex" },
-  accessories: { title: "Accessories", eyebrow: "The House", filter: (p) => p.category === "leather" },
-  house: { title: "The Collection", eyebrow: "The House", filter: () => true },
-  imperial: { title: "COMMODVS Imperial", eyebrow: "The Collection", filter: (p) => p.collection === "imperial" },
-  polo: { title: "The Polo", eyebrow: "The House", filter: (p) => p.category === "polo" },
-  shirts: { title: "Shirts", eyebrow: "The House", filter: (p) => p.category === "shirts" },
-  knitwear: { title: "Essential Knitwear", eyebrow: "The House", filter: (p) => p.collection === "house" && p.category === "knitwear" },
-  tailoring: { title: "Tailoring", eyebrow: "The House", filter: (p) => p.category === "tailoring" },
-  outerwear: { title: "The Outerwear Collection", eyebrow: "Imperial", filter: (p) => p.category === "outerwear" },
-  cashmere: { title: "Fine Cashmere", eyebrow: "Imperial", filter: (p) => p.category === "cashmere" },
-  leather: { title: "Leather & Accessories", eyebrow: "Imperial", filter: (p) => p.category === "leather" },
+export interface ShopPage {
+  title: string;
+  eyebrow: string;
+  intro: string;
+  filter: (p: Product) => boolean;
+}
+
+const main = (p: Product) => p.collection === "house";
+const imp = (p: Product) => p.collection === "imperial";
+
+// Shop destinations. Imperial is reached only through Imperial destinations;
+// gender and category pages show the main line only.
+export const shopPages: Record<string, ShopPage> = {
+  "new-in": {
+    title: "New In",
+    eyebrow: "The House of COMMODVS",
+    intro:
+      "The newest silhouettes from the main line. Signature outerwear first, then the wardrobe worn underneath.",
+    filter: (p) => main(p) && Boolean(p.isNew),
+  },
+  women: {
+    title: "Women",
+    eyebrow: "COMMODVS",
+    intro:
+      "Architectural coats and the layering wardrobe beneath them. Accessible luxury, made special.",
+    filter: (p) => main(p) && (p.gender === "women" || p.gender === "unisex"),
+  },
+  men: {
+    title: "Men",
+    eyebrow: "COMMODVS",
+    intro:
+      "Blazer-like outerwear with technical standards, and the shirts and knits designed to sit under it.",
+    filter: (p) => main(p) && (p.gender === "men" || p.gender === "unisex"),
+  },
+  outerwear: {
+    title: "Signature Outerwear",
+    eyebrow: "Tailored for Sub-Zero",
+    intro:
+      "Windproof membranes, sub-zero ratings and breathable vents for the subway commute, cut like tailoring. No patch, no bulky logo.",
+    filter: (p) => main(p) && p.category === "outerwear",
+  },
+  "women-outerwear": {
+    title: "Women's Outerwear",
+    eyebrow: "Signature Outerwear",
+    intro: "Long, architectural coats that work over tailoring and evening wear alike.",
+    filter: (p) => main(p) && p.category === "outerwear" && p.gender === "women",
+  },
+  "men-outerwear": {
+    title: "Men's Outerwear",
+    eyebrow: "Signature Outerwear",
+    intro: "Overcoats and shells cut like blazers, built to a technical standard.",
+    filter: (p) => main(p) && p.category === "outerwear" && p.gender === "men",
+  },
+  layering: {
+    title: "The Layering Wardrobe",
+    eyebrow: "Worn Underneath",
+    intro: "Knitwear, tailoring and shirting designed to sit under the coats without bulk.",
+    filter: (p) => main(p) && p.category !== "outerwear",
+  },
+  knitwear: {
+    title: "Knitwear",
+    eyebrow: "The Layering Wardrobe",
+    intro: "Fine knits with the same discipline as the outerwear above them.",
+    filter: (p) => main(p) && p.category === "knitwear",
+  },
+  tailoring: {
+    title: "Tailoring",
+    eyebrow: "The Layering Wardrobe",
+    intro: "Tailored pieces cut to be worn under architectural outerwear.",
+    filter: (p) => main(p) && p.category === "tailoring",
+  },
+  shirts: {
+    title: "Shirts and Polos",
+    eyebrow: "The Layering Wardrobe",
+    intro: "Shirting with structure and restraint. Nothing to announce itself but the cut.",
+    filter: (p) => main(p) && (p.category === "shirts" || p.category === "polo"),
+  },
+  house: {
+    title: "The Collection",
+    eyebrow: "COMMODVS",
+    intro:
+      "The main line in full. Accessible luxury from $300 to $1,500, without the heritage markup.",
+    filter: main,
+  },
+  imperial: {
+    title: "COMMODVS Imperial",
+    eyebrow: "The Ultra-Luxury Branch",
+    intro: "A different experience. Extra creative, very expensive, and priced for what it is.",
+    filter: imp,
+  },
+  "imperial-outerwear": {
+    title: "Imperial Outerwear",
+    eyebrow: "COMMODVS Imperial",
+    intro: "Sculptural coats from the ultra-luxury branch of the house.",
+    filter: (p) => imp(p) && p.category === "outerwear",
+  },
+  "imperial-tailoring": {
+    title: "Imperial Tailoring",
+    eyebrow: "COMMODVS Imperial",
+    intro: "Ceremonial tailoring, without restraint.",
+    filter: (p) => imp(p) && p.category === "tailoring",
+  },
+  cashmere: {
+    title: "Fine Cashmere",
+    eyebrow: "COMMODVS Imperial",
+    intro: "Dense cashmere, made to be kept.",
+    filter: (p) => imp(p) && p.category === "cashmere",
+  },
+  leather: {
+    title: "Leather Goods",
+    eyebrow: "COMMODVS Imperial",
+    intro: "Italian leather, carried not advertised.",
+    filter: (p) => imp(p) && p.category === "leather",
+  },
 };
+
+// Legacy bookmarks keep working.
+shopPages["new-arrivals"] = shopPages["new-in"]!;
+shopPages["classic"] = shopPages["house"]!;
+shopPages["accessories"] = shopPages["leather"]!;
+shopPages["polo"] = shopPages["shirts"]!;
 
 export const formatCAD = (n: number) =>
-  new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("en-CA", {
+    style: "currency",
+    currency: "CAD",
+    maximumFractionDigits: 0,
+  }).format(n);
 
-export function searchCatalog(q: string): Product[] {
-  const s = q.trim().toLowerCase();
-  if (!s) return [];
-  return allProducts.filter((p) =>
-    [p.name, p.category, p.collection, p.gender, p.description, ...p.colours.map((c) => c.name)].join(" ").toLowerCase().includes(s),
-  );
-}
-
-// Preserve legacy bookmarks without presenting a separate branded tier.
-const housePage = shopPages["house"];
-if (housePage) shopPages["classic"] = housePage;
-const categoryNames: Record<string, string[]> = {
-  "Polo Shirts": ["polo"], "Shirts": ["shirts"], "Oxford Shirts": ["shirts"],
-  "Knitwear": ["knitwear", "cashmere"], "Sweaters & Cardigans": ["knitwear", "cashmere"],
-  "Blazers": ["tailoring"], "Suits & Tailoring": ["tailoring"], "Trousers": ["tailoring"],
-  "Coats & Jackets": ["outerwear"], "View All Accessories": ["leather"],
-  "All Bags": ["leather"], "Bags & Travel": ["leather"], "Leather Goods": ["leather"],
-  "Travel & Weekender Bags": ["leather"],
+const synonyms: Record<string, string[]> = {
+  outerwear: ["coat", "coats", "overcoat", "jacket", "shell", "winter"],
+  knitwear: ["knit", "sweater", "crewneck"],
+  cashmere: ["knit", "sweater", "roll", "neck"],
+  tailoring: ["trouser", "trousers", "suit"],
+  shirts: ["shirt", "oxford"],
+  polo: ["shirt"],
+  leather: ["bag", "weekender", "travel"],
+  women: ["woman", "womens"],
+  men: ["man", "mens"],
+  house: ["commodvs", "main"],
+  imperial: ["luxury", "ultra"],
 };
-export function matchesMenuCategory(p: Product, scope: string, label: string) {
-  if (scope === "women" && p.gender !== "women" && p.gender !== "unisex") return false;
-  if (scope === "men" && p.gender !== "men" && p.gender !== "unisex") return false;
-  if (scope === "accessories" && p.category !== "leather") return false;
-  if (label === "New Arrivals") return Boolean(p.isNew);
-  if (label === "Exclusive Pieces") return Boolean(p.labels?.includes("EXCLUSIVE"));
-  if (label === "The Latest Collection" || label.startsWith("Shop All")) return true;
-  if (label === "View All Clothing") return p.category !== "leather";
-  if (label === "Best Sellers") return false; // No verified sales rankings.
-  if (label === "Blazers") return p.name.includes("Blazer");
-  if (label === "Trousers") return p.name.includes("Trouser");
-  return categoryNames[label]?.includes(p.category) ?? false;
+
+function productTokens(p: Product): Set<string> {
+  const words = [
+    p.name,
+    p.category,
+    p.collection,
+    p.gender,
+    p.description,
+    p.spec ?? "",
+    ...p.colours.map((c) => c.name),
+    ...(synonyms[p.category] ?? []),
+    ...(synonyms[p.gender] ?? []),
+    ...(synonyms[p.collection] ?? []),
+  ]
+    .join(" ")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  return new Set(words);
 }
-for (const [scope, menu] of Object.entries(megaMenus)) {
-  for (const group of menu.groups) for (const link of group.links) {
-    if (link.house || link.slug === "imperial") continue;
-    shopPages[link.slug] = { title: link.label, eyebrow: scope === "accessories" ? "Accessories" : scope === "women" ? "Women" : "Men", filter: p => matchesMenuCategory(p, scope, link.label) };
-  }
+
+/**
+ * Token search: every query word must match a whole product token or the
+ * start of one. "men" therefore never matches "women", and multi-word
+ * queries narrow instead of widening.
+ */
+export function searchCatalog(q: string): Product[] {
+  const terms = q
+    .trim()
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  if (!terms.length) return [];
+  return allProducts.filter((p) => {
+    const tokens = productTokens(p);
+    return terms.every((term) =>
+      [...tokens].some((token) => token === term || token.startsWith(term)),
+    );
+  });
 }

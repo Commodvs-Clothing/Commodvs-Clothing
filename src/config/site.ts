@@ -1,11 +1,6 @@
-// Editable sample content. Nothing here is a confirmed commercial policy.
+// House lines. Nothing here is a confirmed commercial policy.
 export const announcement = {
   enabled: true,
-  message: "Complimentary shipping on qualifying orders",
-};
-
-// Placeholders — replace with real profiles when available.
-export const social = {
-  instagram: "#",
-  pinterest: "#",
+  message: "Temperature-rated tailored outerwear. No patch, no bulky logo.",
+  shortMessage: "Temperature-rated tailored outerwear.",
 };

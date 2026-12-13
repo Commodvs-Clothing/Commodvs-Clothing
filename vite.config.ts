@@ -10,12 +10,12 @@ export default defineConfig({
   // Static-hosting builds (GitHub Pages) set COMMODVS_SPA=1 and COMMODVS_BASE
   // to the deployment subpath; local dev and server builds leave both unset.
   vite: {
-    base: process.env.COMMODVS_BASE ?? "/",
+    base: process.env["COMMODVS_BASE"] ?? "/",
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    ...(process.env.COMMODVS_SPA === "1" ? { spa: { enabled: true } } : {}),
+    ...(process.env["COMMODVS_SPA"] === "1" ? { spa: { enabled: true } } : {}),
   },
 });

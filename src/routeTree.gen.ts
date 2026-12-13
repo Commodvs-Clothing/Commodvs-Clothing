@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as PreRebuildRouteImport } from './routes/pre-rebuild'
 import { Route as HouseSlugRouteImport } from './routes/house.$slug'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
@@ -29,6 +30,11 @@ const AccountRoute = AccountRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreRebuildRoute = PreRebuildRouteImport.update({
+  id: '/pre-rebuild',
+  path: '/pre-rebuild',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HouseSlugRoute = HouseSlugRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
+  '/pre-rebuild': typeof PreRebuildRoute
   '/house/$slug': typeof HouseSlugRoute
   '/product/$id': typeof ProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
+  '/pre-rebuild': typeof PreRebuildRoute
   '/house/$slug': typeof HouseSlugRoute
   '/product/$id': typeof ProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
+  '/pre-rebuild': typeof PreRebuildRoute
   '/house/$slug': typeof HouseSlugRoute
   '/product/$id': typeof ProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/checkout'
+    | '/pre-rebuild'
     | '/house/$slug'
     | '/product/$id'
     | '/shop/$slug'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/checkout'
+    | '/pre-rebuild'
     | '/house/$slug'
     | '/product/$id'
     | '/shop/$slug'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/checkout'
+    | '/pre-rebuild'
     | '/house/$slug'
     | '/product/$id'
     | '/shop/$slug'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
   CheckoutRoute: typeof CheckoutRoute
+  PreRebuildRoute: typeof PreRebuildRoute
   HouseSlugRoute: typeof HouseSlugRoute
   ProductIdRoute: typeof ProductIdRoute
   ShopSlugRoute: typeof ShopSlugRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pre-rebuild': {
+      id: '/pre-rebuild'
+      path: '/pre-rebuild'
+      fullPath: '/pre-rebuild'
+      preLoaderRoute: typeof PreRebuildRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/house/$slug': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
   CheckoutRoute: CheckoutRoute,
+  PreRebuildRoute: PreRebuildRoute,
   HouseSlugRoute: HouseSlugRoute,
   ProductIdRoute: ProductIdRoute,
   ShopSlugRoute: ShopSlugRoute,
