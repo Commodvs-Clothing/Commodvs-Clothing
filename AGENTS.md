@@ -25,8 +25,8 @@
   their declared fallback), headlines and body at weight 400. Exception:
   /sample-quicksand (path kept from the first sample) is a font-sample
   homepage (same HomepageContent, scoped body class, footer link) for
-  comparison only. Quicksand led the first round; the sample now shows
-  Fredoka. Do not roll any candidate out sitewide without the user's
+  comparison only. Quicksand led the first round, Fredoka was second; the
+  sample now shows Poppins. Do not roll any candidate out sitewide without the user's
   verdict, and reuse this same sample page for further candidates.
 - No inventory or product grid on the homepage, and no prices there.
 - Keep category menu definitions in src/data/navigation.ts and derive scoped

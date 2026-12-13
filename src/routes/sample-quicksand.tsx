@@ -4,29 +4,29 @@ import { HomepageContent } from "@/components/Homepage";
 
 /**
  * Font sample: the exact current homepage, header and footer included,
- * set in Fredoka instead of Lexend Deca. The Cinzel logo is unchanged.
+ * set in Poppins instead of Lexend Deca. The Cinzel logo is unchanged.
  * The body class is removed on unmount, so every other page stays in
  * Lexend Deca. Linked discreetly from the footer for comparison.
  */
 export const Route = createFileRoute("/sample-quicksand")({
   head: () => ({
     meta: [
-      { title: "Sample Homepage (Fredoka) | COMMODVS" },
+      { title: "Sample Homepage (Poppins) | COMMODVS" },
       {
         name: "description",
-        content: "The COMMODVS homepage set in Fredoka, for type comparison.",
+        content: "The COMMODVS homepage set in Poppins, for type comparison.",
       },
       { name: "robots", content: "noindex" },
     ],
   }),
-  component: SampleFredoka,
+  component: SamplePoppins,
 });
 
-function SampleFredoka() {
+function SamplePoppins() {
   useEffect(() => {
-    document.body.classList.add("font-sample-fredoka");
+    document.body.classList.add("font-sample-poppins");
     return () => {
-      document.body.classList.remove("font-sample-fredoka");
+      document.body.classList.remove("font-sample-poppins");
     };
   }, []);
 
@@ -34,7 +34,7 @@ function SampleFredoka() {
     <>
       <HomepageContent />
       <p className="fixed bottom-4 left-4 z-50 bg-ink px-3 py-2 text-xs text-paper shadow-lg">
-        Sample homepage · Fredoka ·{" "}
+        Sample homepage · Poppins ·{" "}
         <Link to="/" className="underline underline-offset-4">
           Compare with Lexend Deca
         </Link>

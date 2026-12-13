@@ -306,43 +306,45 @@
 }
 
 /* Font sample route (/sample-quicksand, path kept from the first sample):
-   the exact homepage, header and footer included, set in Fredoka for
-   comparison. Quicksand led the first round; Fredoka is the second
-   candidate on the same page. Scoped to a body class added only on that
-   route and removed on unmount, so the rest of the site stays in Lexend
-   Deca. The Cinzel logo lockup is excluded. Fredoka is wider and rounder
-   than Quicksand, so display tracking tightens, nav and labels step down
-   a size, and body copy sits at 16px given its larger x-height. */
-body.font-sample-fredoka {
-  --font-sans: "Fredoka", "Lexend Deca", Arial, Helvetica, sans-serif;
-  --font-serif: "Fredoka", "Lexend Deca", Arial, Helvetica, sans-serif;
+   the exact homepage, header and footer included, set in Poppins for
+   comparison. Quicksand led the first round, Fredoka was the second
+   candidate, Poppins is the third on the same page. Scoped to a body
+   class added only on that route and removed on unmount, so the rest of
+   the site stays in Lexend Deca. The Cinzel logo lockup is excluded.
+   Poppins is geometric with a large x-height and wide letterforms, wider
+   than Lexend Deca, so display goes light (300) with tight tracking,
+   body copy steps down to 15px, and nav drops a size at weight 400 with
+   nowrap so it holds one line. */
+body.font-sample-poppins {
+  --font-sans: "Poppins", "Lexend Deca", Arial, Helvetica, sans-serif;
+  --font-serif: "Poppins", "Lexend Deca", Arial, Helvetica, sans-serif;
   font-family: var(--font-sans);
 }
-body.font-sample-fredoka *:not(.font-logo):not(.house-logo):not(.house-logo *) {
-  font-family: "Fredoka", "Lexend Deca", Arial, Helvetica, sans-serif;
+body.font-sample-poppins *:not(.font-logo):not(.house-logo):not(.house-logo *) {
+  font-family: "Poppins", "Lexend Deca", Arial, Helvetica, sans-serif;
 }
-body.font-sample-fredoka .display {
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+body.font-sample-poppins .display {
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
 }
-body.font-sample-fredoka .body-copy {
-  font-size: 1rem;
-  line-height: 1.6;
+body.font-sample-poppins .body-copy {
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
-body.font-sample-fredoka .eyebrow {
+body.font-sample-poppins .eyebrow {
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
 }
-body.font-sample-fredoka .cta,
-body.font-sample-fredoka .btn,
-body.font-sample-fredoka .link-underline {
+body.font-sample-poppins .cta,
+body.font-sample-poppins .btn,
+body.font-sample-poppins .link-underline {
   font-weight: 500;
   letter-spacing: 0.14em;
 }
-body.font-sample-fredoka .nav-link {
+body.font-sample-poppins .nav-link {
   font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: 0;
   white-space: nowrap;
 }
