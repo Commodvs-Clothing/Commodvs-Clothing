@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as PreRebuildRouteImport } from './routes/pre-rebuild'
-import { Route as SampleQuicksandRouteImport } from './routes/sample-quicksand'
 import { Route as HouseSlugRouteImport } from './routes/house.$slug'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
@@ -38,11 +37,6 @@ const PreRebuildRoute = PreRebuildRouteImport.update({
   path: '/pre-rebuild',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SampleQuicksandRoute = SampleQuicksandRouteImport.update({
-  id: '/sample-quicksand',
-  path: '/sample-quicksand',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const HouseSlugRoute = HouseSlugRouteImport.update({
   id: '/house/$slug',
   path: '/house/$slug',
@@ -64,7 +58,6 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
   '/pre-rebuild': typeof PreRebuildRoute
-  '/sample-quicksand': typeof SampleQuicksandRoute
   '/house/$slug': typeof HouseSlugRoute
   '/product/$id': typeof ProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -74,7 +67,6 @@ export interface FileRoutesByTo {
   '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
   '/pre-rebuild': typeof PreRebuildRoute
-  '/sample-quicksand': typeof SampleQuicksandRoute
   '/house/$slug': typeof HouseSlugRoute
   '/product/$id': typeof ProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -85,7 +77,6 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
   '/pre-rebuild': typeof PreRebuildRoute
-  '/sample-quicksand': typeof SampleQuicksandRoute
   '/house/$slug': typeof HouseSlugRoute
   '/product/$id': typeof ProductIdRoute
   '/shop/$slug': typeof ShopSlugRoute
@@ -97,7 +88,6 @@ export interface FileRouteTypes {
     | '/account'
     | '/checkout'
     | '/pre-rebuild'
-    | '/sample-quicksand'
     | '/house/$slug'
     | '/product/$id'
     | '/shop/$slug'
@@ -107,7 +97,6 @@ export interface FileRouteTypes {
     | '/account'
     | '/checkout'
     | '/pre-rebuild'
-    | '/sample-quicksand'
     | '/house/$slug'
     | '/product/$id'
     | '/shop/$slug'
@@ -117,7 +106,6 @@ export interface FileRouteTypes {
     | '/account'
     | '/checkout'
     | '/pre-rebuild'
-    | '/sample-quicksand'
     | '/house/$slug'
     | '/product/$id'
     | '/shop/$slug'
@@ -128,7 +116,6 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   CheckoutRoute: typeof CheckoutRoute
   PreRebuildRoute: typeof PreRebuildRoute
-  SampleQuicksandRoute: typeof SampleQuicksandRoute
   HouseSlugRoute: typeof HouseSlugRoute
   ProductIdRoute: typeof ProductIdRoute
   ShopSlugRoute: typeof ShopSlugRoute
@@ -164,13 +151,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreRebuildRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sample-quicksand': {
-      id: '/sample-quicksand'
-      path: '/sample-quicksand'
-      fullPath: '/sample-quicksand'
-      preLoaderRoute: typeof SampleQuicksandRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/house/$slug': {
       id: '/house/$slug'
       path: '/house/$slug'
@@ -200,7 +180,6 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   CheckoutRoute: CheckoutRoute,
   PreRebuildRoute: PreRebuildRoute,
-  SampleQuicksandRoute: SampleQuicksandRoute,
   HouseSlugRoute: HouseSlugRoute,
   ProductIdRoute: ProductIdRoute,
   ShopSlugRoute: ShopSlugRoute,

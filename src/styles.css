@@ -4,10 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* COMMODVS design system: Lexend Deca for everything except the Cinzel
-   wordmark (Bang & Olufsen's BeoSupreme is licensed; Lexend Deca is their
-   own declared fallback). Serif only in the logo. Monochrome plus
-   photography, square corners, hierarchy by size and whitespace. */
+/* COMMODVS design system: Poppins for everything except the Cinzel
+   wordmark (chosen 2026-12-13 after sample rounds). Serif only in the
+   logo. Monochrome plus photography, square corners, hierarchy by size
+   and whitespace. Poppins is geometric with a large x-height and wide
+   letterforms, so display goes light (300) with tight tracking, body
+   copy sits at 15px, and nav is 14px nowrap to hold one line. */
 @theme inline {
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -38,8 +40,8 @@
   --color-ink: var(--ink);
   --color-paper: var(--paper);
 
-  --font-sans: "Lexend Deca", Arial, Helvetica, sans-serif;
-  --font-serif: "Lexend Deca", Arial, Helvetica, sans-serif;
+  --font-sans: "Poppins", Arial, Helvetica, sans-serif;
+  --font-serif: "Poppins", Arial, Helvetica, sans-serif;
   --font-logo: "Cinzel", "Trajan Pro", serif;
 }
 
@@ -109,24 +111,25 @@
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 @utility nav-link {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
+  white-space: nowrap;
 }
 @utility display {
   font-family: var(--font-sans);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 @utility body-copy {
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 0.9375rem;
+  line-height: 1.65;
   font-weight: 400;
 }
 
@@ -138,7 +141,7 @@
   gap: 0.55rem;
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   padding-bottom: 0.3rem;
   background-image: linear-gradient(currentColor, currentColor);
@@ -153,7 +156,7 @@
 @utility link-underline {
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   padding-bottom: 0.3rem;
   background-image: linear-gradient(currentColor, currentColor);
@@ -172,7 +175,7 @@
   min-height: 3rem;
   padding: 0 2rem;
   font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 500;
   border: 1px solid transparent;
@@ -303,48 +306,4 @@
   .house-logo > span:first-child {
     font-size: 1.15rem;
   }
-}
-
-/* Font sample route (/sample-quicksand, path kept from the first sample):
-   the exact homepage, header and footer included, set in Poppins for
-   comparison. Quicksand led the first round, Fredoka was the second
-   candidate, Poppins is the third on the same page. Scoped to a body
-   class added only on that route and removed on unmount, so the rest of
-   the site stays in Lexend Deca. The Cinzel logo lockup is excluded.
-   Poppins is geometric with a large x-height and wide letterforms, wider
-   than Lexend Deca, so display goes light (300) with tight tracking,
-   body copy steps down to 15px, and nav drops a size at weight 400 with
-   nowrap so it holds one line. */
-body.font-sample-poppins {
-  --font-sans: "Poppins", "Lexend Deca", Arial, Helvetica, sans-serif;
-  --font-serif: "Poppins", "Lexend Deca", Arial, Helvetica, sans-serif;
-  font-family: var(--font-sans);
-}
-body.font-sample-poppins *:not(.font-logo):not(.house-logo):not(.house-logo *) {
-  font-family: "Poppins", "Lexend Deca", Arial, Helvetica, sans-serif;
-}
-body.font-sample-poppins .display {
-  font-weight: 300;
-  letter-spacing: -0.015em;
-  line-height: 1.12;
-}
-body.font-sample-poppins .body-copy {
-  font-size: 0.9375rem;
-  line-height: 1.65;
-}
-body.font-sample-poppins .eyebrow {
-  font-weight: 500;
-  letter-spacing: 0.12em;
-}
-body.font-sample-poppins .cta,
-body.font-sample-poppins .btn,
-body.font-sample-poppins .link-underline {
-  font-weight: 500;
-  letter-spacing: 0.14em;
-}
-body.font-sample-poppins .nav-link {
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  white-space: nowrap;
 }

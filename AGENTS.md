@@ -21,13 +21,9 @@
   shop destination and shared product components.
 - The Cinzel COMMODVS wordmark with EST. MMXXIII is final. Do not redesign
   the logo. Serif type appears only in the wordmark; everything else is
-  Lexend Deca (Bang & Olufsen's BeoSupreme is licensed, Lexend Deca is
-  their declared fallback), headlines and body at weight 400. Exception:
-  /sample-quicksand (path kept from the first sample) is a font-sample
-  homepage (same HomepageContent, scoped body class, footer link) for
-  comparison only. Quicksand led the first round, Fredoka was second; the
-  sample now shows Poppins. Do not roll any candidate out sitewide without the user's
-  verdict, and reuse this same sample page for further candidates.
+  Poppins (user verdict 2026-12-13 after sample rounds: Quicksand led,
+  then Fredoka, then Poppins won; the sample page was deleted). Display
+  headlines weight 300, body copy 15px.
 - No inventory or product grid on the homepage, and no prices there.
 - Keep category menu definitions in src/data/navigation.ts and derive scoped
   catalog destinations from them so desktop and mobile links stay consistent.

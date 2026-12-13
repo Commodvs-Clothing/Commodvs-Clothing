@@ -36,7 +36,7 @@ jobs:
           cp snapshot/_shell.html snapshot/404.html
           # Static shells for known deep links so they return 200, not the
           # 404 shell, when shared or refreshed directly.
-          for route in sample-quicksand pre-rebuild account checkout \
+          for route in pre-rebuild account checkout \
             shop/new-in shop/women shop/men shop/outerwear shop/layering \
             shop/imperial house/our-story house/philosophy house/journal \
             house/contact house/shipping house/returns house/faqs \
@@ -94,7 +94,10 @@ jobs:
             sleep 60
           fi
           cd ..
-          # Phase 2: shells (index, 404, route shells), still no deletes.
+          # Phase 2: shells (index, 404, route shells), still no deletes
+          # of hashed assets. One deliberate exception: the deleted font
+          # sample page shell, removed so its URL stops serving.
+          rm -rf publish/sample-quicksand
           rsync -a snapshot/ publish/
           cd publish
           git add -A

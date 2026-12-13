@@ -106,14 +106,6 @@ export function Footer() {
                 Pre-rebuild archive
               </Link>
             </li>
-            <li>
-              <Link
-                to="/sample-quicksand"
-                className="underline-offset-4 hover:text-paper hover:underline"
-              >
-                Sample homepage (Poppins)
-              </Link>
-            </li>
           </ul>
         </div>
 

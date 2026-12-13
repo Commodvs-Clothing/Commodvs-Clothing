@@ -9,9 +9,8 @@ import tOuterwear from "@/assets/t-outerwear.jpg";
 import tTailoring from "@/assets/t-tailoring.jpg";
 
 /**
- * The COMMODVS homepage sections. Shared by the live homepage (Lexend
- * Deca) and font sample routes such as /sample-quicksand, so a sample
- * always shows the exact current homepage in the candidate typeface.
+ * The COMMODVS homepage sections. No inventory, no prices: editorial
+ * tiles and philosophy only, in the Moncler rhythm.
  */
 function Cta({
   slug,
