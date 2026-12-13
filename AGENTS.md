@@ -1,7 +1,11 @@
 # COMMODVS house rules
 
 - This repository is the working repo and deploys to GitHub Pages on push to
-  `main`. It was imported from a Lovable project on 2026-12-09; Lovable syncs
+  `main`: the workflow builds the SPA snapshot and publishes it to the
+  `gh-pages` branch WITHOUT deleting old hashed assets (Pages caches shells
+  for 600s, so deleting chunks blanks anyone holding a stale shell). Do not
+  switch back to actions/deploy-pages artifacts or add rsync --delete. It
+  was imported from a Lovable project on 2026-12-09; Lovable syncs
   to a separate private repository, so pushes here do not sync back to
   Lovable and Lovable edits do not land here automatically.
 - Brand: accessible luxury $300 to $1,500, outerwear-led, between Moncler and

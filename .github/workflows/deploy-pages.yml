@@ -6,24 +6,20 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
       - name: Install dependencies
         run: bun install --frozen-lockfile || bun install
       - name: Build SPA snapshot
@@ -38,20 +34,47 @@ jobs:
           cp -r .output/public/. snapshot/
           cp snapshot/_shell.html snapshot/index.html
           cp snapshot/_shell.html snapshot/404.html
+          # Static shells for known deep links so they return 200, not the
+          # 404 shell, when shared or refreshed directly.
+          mkdir -p snapshot/sample-quicksand snapshot/pre-rebuild
+          cp snapshot/_shell.html snapshot/sample-quicksand/index.html
+          cp snapshot/_shell.html snapshot/pre-rebuild/index.html
           touch snapshot/.nojekyll
           rm -f snapshot/_headers
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: snapshot
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      # Publish to the gh-pages branch WITHOUT deleting anything. GitHub
+      # Pages serves shells with Cache-Control max-age=600, so a browser
+      # can hold a previous shell that references hashed chunks from an
+      # earlier deploy. The old actions/deploy-pages artifact flow
+      # replaced the whole site and deleted those chunks, giving anyone
+      # with a cached shell a blank page. Keeping every hashed asset
+      # ever published means a stale shell always finds its chunks and
+      # loads, then picks up the new shell on the next navigation.
+      - name: Publish to gh-pages branch (never deletes old assets)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          REMOTE="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          if git ls-remote --exit-code --heads "$REMOTE" gh-pages > /dev/null 2>&1; then
+            git clone --quiet --branch gh-pages --depth 1 "$REMOTE" publish
+          else
+            mkdir publish
+            cd publish
+            git init --quiet
+            git checkout --quiet --orphan gh-pages
+            git remote add origin "$REMOTE"
+            cd ..
+          fi
+          rsync -a snapshot/ publish/
+          cd publish
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Snapshot unchanged, nothing to publish."
+          else
+            git commit --quiet -m "Deploy ${SHA} from main"
+            git push --quiet origin gh-pages
+            echo "Published ${SHA} to gh-pages."
+          fi
