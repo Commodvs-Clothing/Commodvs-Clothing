@@ -257,6 +257,16 @@
 
 :root {
   --header-height: 72px;
+  --announcement-height: 2.25rem;
+}
+/* First screen exactly: black announcement stripe + hero video fill the
+   viewport on every device, no blank strip or next section peeking.
+   dvh tracks mobile browser chrome; svh/vh are fallbacks. The header
+   overlays the hero (negative margin), so it adds no height. */
+.hero-fullscreen {
+  height: calc(100vh - var(--announcement-height));
+  height: calc(100svh - var(--announcement-height));
+  height: calc(100dvh - var(--announcement-height));
 }
 .house-header {
   transition:

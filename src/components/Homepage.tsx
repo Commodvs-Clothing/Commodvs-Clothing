@@ -125,13 +125,13 @@ export function HomepageContent() {
     <>
       {/* Hero */}
       <section
-        className="relative h-[92svh] min-h-[600px] w-full overflow-hidden bg-ink"
+        className="hero-fullscreen relative w-full overflow-hidden bg-ink"
         aria-label="COMMODVS signature outerwear campaign"
       >
         <HeroVideo />
         <div className="absolute inset-0 bg-ink/25" />
         <div className="hero-scrim-bottom absolute inset-0" />
-        <div className="relative flex h-full flex-col items-center justify-center px-6 pt-[72px] text-center text-paper">
+        <div className="relative flex h-full flex-col items-center justify-center px-6 pt-[calc(72px+12dvh)] text-center text-paper">
           <p className="eyebrow">The House of COMMODVS</p>
           <h1 className="display mt-4 max-w-3xl text-5xl md:text-6xl xl:text-7xl">
             Tailored for sub-zero.
