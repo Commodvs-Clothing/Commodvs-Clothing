@@ -2,13 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { Newsletter } from "./Newsletter";
 
 const shop: [string, string][] = [
-  ["New In", "new-in"],
   ["Women", "women"],
+  ["Women's Ready-to-Wear", "women-ready-to-wear"],
+  ["Women's Shoes", "women-shoes"],
   ["Men", "men"],
+  ["Men's Ready-to-Wear", "men-ready-to-wear"],
+  ["Men's Shoes", "men-shoes"],
   ["Signature Outerwear", "outerwear"],
-  ["Ready to Wear", "ready-to-wear"],
-  ["Footwear", "footwear"],
-  ["Essentials", "layering"],
+  ["New In", "new-in"],
   ["COMMODVS Imperial", "imperial"],
 ];
 const house: [string, string][] = [

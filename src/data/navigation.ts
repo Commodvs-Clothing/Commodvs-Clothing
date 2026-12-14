@@ -1,21 +1,17 @@
 import womenImage from "@/assets/t-outerwear.jpg";
 import menImage from "@/assets/hero-imperial.jpg";
 import outerwearImage from "@/assets/season.jpg";
-import readyToWearImage from "@/assets/t-knit.jpg";
-import footwearImage from "@/assets/t-leather.jpg";
 import imperialImage from "@/assets/t-cashmere.jpg";
 
-// Category menu definitions live here (house rule). Every slug below is a
-// real shop destination defined in catalog.ts, and every destination has
-// products. Desktop and mobile navigation both derive from these lists.
-// New In stays in the footer and dropdowns so the top bar fits one line
-// with Ready to Wear and Footwear added.
+// Category menu definitions live here (house rule). Taxonomy, corrected
+// 2026-12-13: Ready-to-Wear and Shoes are column headers INSIDE Women and
+// Men, not top-level items. Outerwear stays top-level as the signature.
+// Every slug is a real shop destination in catalog.ts with products.
+// Desktop and mobile navigation both derive from these lists.
 export const navItems = [
   { label: "Women", slug: "women" },
   { label: "Men", slug: "men" },
   { label: "Outerwear", slug: "outerwear" },
-  { label: "Ready to Wear", slug: "ready-to-wear" },
-  { label: "Footwear", slug: "footwear" },
   { label: "Imperial", slug: "imperial" },
 ];
 
@@ -43,35 +39,37 @@ export const megaMenus: Record<
     featuredSlug: "women-outerwear",
     groups: [
       {
-        title: "Outerwear",
+        title: "Ready-to-Wear",
         links: [
-          shop("All Women's Outerwear", "women-outerwear"),
-          shop("All Signature Outerwear", "outerwear"),
-          shop("New In", "new-in"),
+          shop("View All", "women-ready-to-wear"),
+          shop("New In", "women-new-in"),
+          shop("The Essentials", "women-essentials"),
+          shop("Coats and Jackets", "women-coats-jackets"),
+          shop("T-Shirts and Sweatshirts", "women-tshirts-sweatshirts"),
+          shop("Knitwear", "women-knitwear"),
+          shop("Dresses", "dresses"),
+          shop("Tops and Shirts", "women-tops-shirts"),
+          shop("Denim", "women-denim"),
+          shop("Pants and Shorts", "women-pants-shorts"),
+          shop("Skirts", "skirts"),
+          shop("Swimwear", "women-swimwear"),
         ],
       },
       {
-        title: "Ready to Wear",
+        title: "Shoes",
         links: [
-          shop("All Women's Ready to Wear", "women-ready-to-wear"),
-          shop("Sweaters", "sweaters"),
-          shop("Hoodies", "hoodies"),
-          shop("T-Shirts", "tshirts"),
-          shop("Trousers", "trousers"),
-        ],
-      },
-      {
-        title: "Footwear",
-        links: [
-          shop("All Women's Footwear", "women-footwear"),
-          shop("Boots", "boots"),
-          shop("Sneakers", "sneakers"),
+          shop("View All Shoes", "women-shoes"),
+          shop("Boots", "women-boots"),
+          shop("Sneakers", "women-sneakers"),
+          shop("Loafers", "women-loafers"),
+          shop("Runners", "women-runners"),
         ],
       },
       {
         title: "The House",
         links: [
           shop("Shop All Women", "women"),
+          shop("Signature Outerwear", "outerwear"),
           house("Our Philosophy", "philosophy"),
           shop("Enter Imperial", "imperial"),
         ],
@@ -85,36 +83,37 @@ export const megaMenus: Record<
     featuredSlug: "men-outerwear",
     groups: [
       {
-        title: "Outerwear",
+        title: "Ready-to-Wear",
         links: [
-          shop("All Men's Outerwear", "men-outerwear"),
-          shop("All Signature Outerwear", "outerwear"),
-          shop("New In", "new-in"),
+          shop("View All", "men-ready-to-wear"),
+          shop("New In", "men-new-in"),
+          shop("The Essentials", "men-essentials"),
+          shop("Outerwear and Coats", "men-outerwear-coats"),
+          shop("T-Shirts and Polos", "men-tshirts-polos"),
+          shop("Knitwear and Sweatshirts", "men-knitwear-sweatshirts"),
+          shop("Denim", "men-denim"),
+          shop("Shirts", "men-shirts"),
+          shop("Pants", "men-pants"),
+          shop("Tailoring", "men-tailoring"),
+          shop("Blazers and Jackets", "men-blazers-jackets"),
+          shop("Swimwear", "men-swimwear"),
         ],
       },
       {
-        title: "Ready to Wear",
+        title: "Shoes",
         links: [
-          shop("All Men's Ready to Wear", "men-ready-to-wear"),
-          shop("Sweaters", "sweaters"),
-          shop("Hoodies", "hoodies"),
-          shop("T-Shirts", "tshirts"),
-          shop("Shirts and Polos", "shirts"),
-          shop("Trousers", "trousers"),
-        ],
-      },
-      {
-        title: "Footwear",
-        links: [
-          shop("All Men's Footwear", "men-footwear"),
-          shop("Boots", "boots"),
-          shop("Sneakers", "sneakers"),
+          shop("View All Shoes", "men-shoes"),
+          shop("Boots", "men-boots"),
+          shop("Sneakers", "men-sneakers"),
+          shop("Loafers", "men-loafers"),
+          shop("Runners", "men-runners"),
         ],
       },
       {
         title: "The House",
         links: [
           shop("Shop All Men", "men"),
+          shop("Signature Outerwear", "outerwear"),
           house("Our Philosophy", "philosophy"),
           shop("Enter Imperial", "imperial"),
         ],
@@ -128,108 +127,31 @@ export const megaMenus: Record<
     featuredSlug: "outerwear",
     groups: [
       {
-        title: "By Silhouette",
+        title: "Women's Outerwear",
         links: [
-          shop("Women's Coats", "women-outerwear"),
-          shop("Men's Coats", "men-outerwear"),
-          shop("All Signature Outerwear", "outerwear"),
+          shop("View All", "women-outerwear"),
+          shop("Coats", "women-coats"),
+          shop("Jackets", "women-jackets"),
+          shop("New In", "women-new-in"),
         ],
       },
       {
-        title: "Worn Underneath",
+        title: "Men's Outerwear",
         links: [
-          shop("Ready to Wear", "ready-to-wear"),
-          shop("Sweaters", "sweaters"),
-          shop("Hoodies", "hoodies"),
+          shop("View All", "men-outerwear"),
+          shop("Coats", "men-coats"),
+          shop("Jackets", "men-jackets"),
+          shop("New In", "men-new-in"),
         ],
-      },
-      {
-        title: "Complete the Look",
-        links: [shop("Footwear", "footwear"), shop("Boots", "boots"), shop("New In", "new-in")],
       },
       {
         title: "The House",
         links: [
+          shop("All Signature Outerwear", "outerwear"),
+          shop("The Essentials", "essentials"),
           house("The Technical Standard", "philosophy"),
           shop("Imperial Outerwear", "imperial-outerwear"),
         ],
-      },
-    ],
-  },
-  "ready-to-wear": {
-    image: readyToWearImage,
-    caption: "Essentials, Elevated",
-    alt: "Woman wearing cream COMMODVS knitwear",
-    featuredSlug: "ready-to-wear",
-    groups: [
-      {
-        title: "Sweaters and Hoodies",
-        links: [
-          shop("Sweaters", "sweaters"),
-          shop("Hoodies", "hoodies"),
-          shop("All Knitwear", "knitwear"),
-        ],
-      },
-      {
-        title: "Tops and Tailoring",
-        links: [
-          shop("T-Shirts", "tshirts"),
-          shop("Shirts and Polos", "shirts"),
-          shop("Trousers", "trousers"),
-          shop("All Tailoring", "tailoring"),
-        ],
-      },
-      {
-        title: "By Collection",
-        links: [
-          shop("Women's Ready to Wear", "women-ready-to-wear"),
-          shop("Men's Ready to Wear", "men-ready-to-wear"),
-          shop("All Ready to Wear", "ready-to-wear"),
-        ],
-      },
-      {
-        title: "Complete the Look",
-        links: [
-          shop("Signature Outerwear", "outerwear"),
-          shop("Footwear", "footwear"),
-          shop("New In", "new-in"),
-        ],
-      },
-    ],
-  },
-  footwear: {
-    image: footwearImage,
-    caption: "Finished to the Same Standard",
-    alt: "COMMODVS leather goods in espresso tones",
-    featuredSlug: "footwear",
-    groups: [
-      {
-        title: "By Style",
-        links: [
-          shop("Boots", "boots"),
-          shop("Sneakers", "sneakers"),
-          shop("Loafers and Runners", "loafers"),
-          shop("All Footwear", "footwear"),
-        ],
-      },
-      {
-        title: "By Collection",
-        links: [
-          shop("Women's Footwear", "women-footwear"),
-          shop("Men's Footwear", "men-footwear"),
-        ],
-      },
-      {
-        title: "Complete the Look",
-        links: [
-          shop("Signature Outerwear", "outerwear"),
-          shop("Ready to Wear", "ready-to-wear"),
-          shop("New In", "new-in"),
-        ],
-      },
-      {
-        title: "The House",
-        links: [house("Our Philosophy", "philosophy"), shop("Enter Imperial", "imperial")],
       },
     ],
   },
@@ -240,20 +162,22 @@ export const megaMenus: Record<
     featuredSlug: "imperial",
     groups: [
       {
-        title: "Imperial",
+        title: "Ready-to-Wear",
         links: [
-          shop("Enter Imperial", "imperial"),
-          shop("Imperial Outerwear", "imperial-outerwear"),
-          shop("Imperial Tailoring", "imperial-tailoring"),
+          shop("View All", "imperial-ready-to-wear"),
+          shop("Outerwear and Coats", "imperial-outerwear"),
+          shop("Tailoring", "imperial-tailoring"),
+          shop("Fine Cashmere", "cashmere"),
         ],
       },
       {
-        title: "Materials",
-        links: [shop("Fine Cashmere", "cashmere"), shop("Leather Goods", "leather")],
-      },
-      {
         title: "The House",
-        links: [house("Our Story", "our-story"), house("Our Philosophy", "philosophy")],
+        links: [
+          shop("Enter Imperial", "imperial"),
+          shop("Leather Goods", "leather"),
+          house("Our Story", "our-story"),
+          house("Our Philosophy", "philosophy"),
+        ],
       },
     ],
   },

@@ -294,7 +294,7 @@ const house: Product[] = [
     name: "The Leather Boot",
     price: 890,
     collection: "house",
-    category: "footwear",
+    category: "shoes",
     gender: "women",
     description:
       "A tall, clean-lined leather boot made to finish the long coat, in any weather. Quiet hardware and a considered sole.",
@@ -315,7 +315,7 @@ const house: Product[] = [
     name: "The Chelsea Boot",
     price: 790,
     collection: "house",
-    category: "footwear",
+    category: "shoes",
     gender: "men",
     description:
       "A sharp Chelsea boot cut to sit under tailored trousers and long overcoats alike. Built for all weather, all year.",
@@ -336,12 +336,12 @@ const house: Product[] = [
     name: "The Court Sneaker",
     price: 450,
     collection: "house",
-    category: "footwear",
+    category: "shoes",
     gender: "unisex",
     description:
       "A minimal court sneaker in thick full-grain leather. No branding on the outside, made to work with tailoring as easily as with a hoodie, in every season.",
     images: [tTailoring, tLeather],
-    imageAlt: "COMMODVS tailoring worn with minimal footwear",
+    imageAlt: "COMMODVS tailoring worn with minimal shoes",
     sizes: ["36", "38", "40", "42", "44", "46"],
     colours: [
       { name: "White", swatch: "#f4f2ec" },
@@ -377,7 +377,7 @@ const house: Product[] = [
     name: "The Leather Loafer",
     price: 620,
     collection: "house",
-    category: "footwear",
+    category: "shoes",
     gender: "unisex",
     description:
       "A clean leather loafer with a substantial sole and no visible branding. Dressed up with tailoring or down with a heavyweight tee, in any season.",
@@ -398,13 +398,13 @@ const house: Product[] = [
     name: "The Runner",
     price: 480,
     collection: "house",
-    category: "footwear",
+    category: "shoes",
     gender: "unisex",
     description:
       "An all-weather runner with a thick, cushioned sole and a quiet upper. Built for the city, every day of the year.",
     spec: "Illustrative standard: breathable technical upper, cushioned midsole, high-traction outsole.",
     images: [tTailoring, tLeather],
-    imageAlt: "COMMODVS tailoring worn with minimal footwear",
+    imageAlt: "COMMODVS tailoring worn with minimal shoes",
     sizes: ["36", "38", "40", "42", "44", "46"],
     colours: [
       { name: "Stone", swatch: "#d8d1c5" },
@@ -413,6 +413,108 @@ const house: Product[] = [
     inventory: null,
     isNew: true,
   },
+  {
+    id: "cl-knit-dress", name: "The Knit Dress", price: 680, collection: "house",
+    category: "dresses", gender: "women",
+    description: "A dense knit dress with a clean, architectural line. Thick, quality and made to be worn under a long coat or on its own.",
+    images: [tKnit, knit], imageAlt: "Woman wearing cream COMMODVS knitwear",
+    sizes: ["XS", "S", "M", "L"],
+    colours: [{ name: "Oatmeal", swatch: "#d9cbb4" }, { name: "Black", swatch: "#151515" }],
+    inventory: null, labels: ["New"], isNew: true,
+  },
+  {
+    id: "cl-women-denim", name: "The Straight Denim", price: 420, collection: "house",
+    category: "denim", gender: "women",
+    description: "Heavyweight straight-leg denim with a clean finish and no loud branding. Built with weight, for every season.",
+    images: [trouser, tTailoring], imageAlt: "COMMODVS tailored trousers in stone",
+    sizes: ["24", "26", "28", "30", "32"],
+    colours: [{ name: "Indigo", swatch: "#26324a" }, { name: "Black", swatch: "#151515" }],
+    inventory: null, labels: ["New"], isNew: true,
+  },
+  {
+    id: "cl-pleated-skirt", name: "The Pleated Skirt", price: 480, collection: "house",
+    category: "skirts", gender: "women",
+    description: "A substantial pleated skirt that holds its line, cut to sit under knitwear and long coats alike.",
+    images: [tTailoring, trouser], imageAlt: "COMMODVS tailoring in stone tones",
+    sizes: ["XS", "S", "M", "L"],
+    colours: [{ name: "Stone", swatch: "#c9bba3" }, { name: "Charcoal", swatch: "#3b3b3b" }],
+    inventory: null, isNew: true,
+  },
+  {
+    id: "cl-swim-one-piece", name: "The Sculpted Swimsuit", price: 340, collection: "house",
+    category: "swimwear", gender: "women",
+    description: "A sculpted one-piece in dense, quality fabric with a quiet finish. No loud logo, just a clean line.",
+    images: [tKnit, knit], imageAlt: "Woman wearing cream COMMODVS knitwear",
+    sizes: ["XS", "S", "M", "L"],
+    colours: [{ name: "Black", swatch: "#151515" }, { name: "Stone", swatch: "#d8d1c5" }],
+    inventory: null, labels: ["New"], isNew: true,
+  },
+  {
+    id: "cl-women-shirt", name: "The Poplin Shirt", price: 380, collection: "house",
+    category: "shirts", gender: "women",
+    description: "A crisp poplin shirt with structure and substance, cut to layer under knitwear and coats.",
+    images: [oxford, tTailoring], imageAlt: "COMMODVS shirt in pale tones",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colours: [{ name: "White", swatch: "#f7f7f5" }, { name: "Pale Blue", swatch: "#c9d6e4" }],
+    inventory: null, isNew: true,
+  },
+  {
+    id: "cl-tailored-shorts", name: "The Tailored Shorts", price: 340, collection: "house",
+    category: "shorts", gender: "women",
+    description: "Tailored shorts in a substantial cloth, with the same clean line as the trousers.",
+    images: [trouser, tTailoring], imageAlt: "COMMODVS tailored trousers in stone",
+    sizes: ["24", "26", "28", "30", "32"],
+    colours: [{ name: "Stone", swatch: "#c9bba3" }, { name: "Black", swatch: "#151515" }],
+    inventory: null, isNew: true,
+  },
+  {
+    id: "cl-cropped-jacket", name: "The Cropped Jacket", price: 890, collection: "house",
+    category: "outerwear", gender: "women",
+    description: "A cropped architectural jacket with a structured shoulder. Outerwear discipline, cut for every season.",
+    spec: "Illustrative standard: windproof cloth, breathable lining for heated interiors.",
+    images: [tOuterwear, blazer], imageAlt: "Woman wearing a long dark COMMODVS coat",
+    sizes: ["XS", "S", "M", "L"],
+    colours: [{ name: "Charcoal", swatch: "#2f2f2f" }, { name: "Stone", swatch: "#c9bba3" }],
+    inventory: null, labels: ["New"], isNew: true,
+  },
+  {
+    id: "cl-men-denim", name: "The Selvedge Denim", price: 440, collection: "house",
+    category: "denim", gender: "men",
+    description: "Heavyweight selvedge denim with a straight leg and a quiet finish. Thick, quality, no loud branding.",
+    images: [trouser, tTailoring], imageAlt: "COMMODVS tailored trousers in stone",
+    sizes: ["30", "32", "34", "36", "38"],
+    colours: [{ name: "Indigo", swatch: "#26324a" }, { name: "Black", swatch: "#151515" }],
+    inventory: null, labels: ["New"], isNew: true,
+  },
+  {
+    id: "cl-tailored-blazer", name: "The Tailored Blazer", price: 980, collection: "house",
+    category: "blazers", gender: "men",
+    description: "An architectural blazer with a structured shoulder, cut to wear over knitwear, shirting or a heavyweight tee.",
+    images: [blazer, tTailoring], imageAlt: "Charcoal COMMODVS tailored blazer",
+    sizes: ["38", "40", "42", "44", "46"],
+    colours: [{ name: "Charcoal", swatch: "#363636" }, { name: "Navy", swatch: "#1d2333" }],
+    inventory: null, labels: ["New"], isNew: true,
+  },
+  {
+    id: "cl-swim-shorts", name: "The Swim Shorts", price: 320, collection: "house",
+    category: "swimwear", gender: "men",
+    description: "Tailored swim shorts in a dense, quick-drying cloth with a quiet finish and no loud logo.",
+    images: [tTailoring, trouser], imageAlt: "Man wearing COMMODVS tailoring",
+    sizes: ["S", "M", "L", "XL"],
+    colours: [{ name: "Navy", swatch: "#1d2333" }, { name: "Black", swatch: "#151515" }],
+    inventory: null, labels: ["New"], isNew: true,
+  },
+  {
+    id: "cl-crew-sweatshirt", name: "The Heavyweight Sweatshirt", price: 420, collection: "house",
+    category: "sweatshirts", gender: "unisex",
+    description: "A heavyweight crew sweatshirt with real structure. No graphic, no loud logo, just weight and quality.",
+    spec: "Illustrative standard: heavyweight brushed fleece, ribbed collar, cuffs and hem.",
+    images: [crewneck, tKnit], imageAlt: "COMMODVS heavyweight crew sweatshirt",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colours: [{ name: "Stone", swatch: "#d8d1c5" }, { name: "Charcoal", swatch: "#3b3b3b" }],
+    inventory: null, labels: ["New"], isNew: true,
+  },
+
 ];
 
 const imperial: Product[] = [
@@ -533,8 +635,8 @@ export const collections: Record<CollectionId, CollectionContent> = {
         alt: "Man wearing a long camel COMMODVS overcoat over a suit",
       },
       {
-        title: "Ready to Wear",
-        slug: "ready-to-wear",
+        title: "Women's Ready-to-Wear",
+        slug: "women-ready-to-wear",
         image: tKnit,
         alt: "Woman wearing cream COMMODVS knitwear",
       },
@@ -595,14 +697,14 @@ export const shopPages: Record<string, ShopPage> = {
     title: "Women",
     eyebrow: "COMMODVS",
     intro:
-      "Architectural coats, essentials with weight, and footwear finished to the same standard. Accessible luxury, made special.",
+      "Architectural coats, essentials with weight, and shoes finished to the same standard. Accessible luxury, made special.",
     filter: (p) => main(p) && (p.gender === "women" || p.gender === "unisex"),
   },
   men: {
     title: "Men",
     eyebrow: "COMMODVS",
     intro:
-      "Blazer-like outerwear with technical standards, heavyweight essentials, and footwear made with the same restraint.",
+      "Blazer-like outerwear with technical standards, heavyweight essentials, and shoes made with the same restraint.",
     filter: (p) => main(p) && (p.gender === "men" || p.gender === "unisex"),
   },
   outerwear: {
@@ -628,7 +730,7 @@ export const shopPages: Record<string, ShopPage> = {
     title: "Ready to Wear Essentials",
     eyebrow: "Ready to Wear, All Season",
     intro: "Heavy cotton, dense knits and relaxed cuts. Essentials, elevated, and built to be felt in the hand.",
-    filter: (p) => main(p) && p.category !== "outerwear" && p.category !== "footwear",
+    filter: (p) => main(p) && p.category !== "outerwear" && p.category !== "shoes",
   },
   knitwear: {
     title: "Knitwear",
@@ -654,7 +756,7 @@ export const shopPages: Record<string, ShopPage> = {
     intro:
       "Essentials, elevated. Heavy cotton, dense knits, relaxed cuts. A t-shirt with presence, a hoodie with structure, a trouser that holds its line.",
     filter: (p) =>
-      main(p) && ["knitwear", "hoodies", "tailoring", "shirts", "polo", "tshirts"].includes(p.category),
+      main(p) && ["knitwear", "hoodies", "sweatshirts", "tailoring", "shirts", "polo", "tshirts", "dresses", "denim", "skirts", "swimwear", "shorts", "blazers", "outerwear"].includes(p.category),
   },
   "women-ready-to-wear": {
     title: "Women's Ready to Wear",
@@ -662,7 +764,7 @@ export const shopPages: Record<string, ShopPage> = {
     intro: "Heavyweight tees, knits, hoodies and trousers, cut with substance for every season.",
     filter: (p) =>
       main(p) &&
-      ["knitwear", "hoodies", "tailoring", "shirts", "polo", "tshirts"].includes(p.category) &&
+      ["knitwear", "hoodies", "sweatshirts", "tailoring", "shirts", "polo", "tshirts", "dresses", "denim", "skirts", "swimwear", "shorts", "blazers", "outerwear"].includes(p.category) &&
       (p.gender === "women" || p.gender === "unisex"),
   },
   "men-ready-to-wear": {
@@ -671,7 +773,7 @@ export const shopPages: Record<string, ShopPage> = {
     intro: "Heavyweight tees, knits, hoodies, shirting and wool trousers, made with the same quality as the outerwear.",
     filter: (p) =>
       main(p) &&
-      ["knitwear", "hoodies", "tailoring", "shirts", "polo", "tshirts"].includes(p.category) &&
+      ["knitwear", "hoodies", "sweatshirts", "tailoring", "shirts", "polo", "tshirts", "dresses", "denim", "skirts", "swimwear", "shorts", "blazers", "outerwear"].includes(p.category) &&
       (p.gender === "men" || p.gender === "unisex"),
   },
   sweaters: {
@@ -698,46 +800,46 @@ export const shopPages: Record<string, ShopPage> = {
     intro: "Loose, heavyweight, a quiet COMMODVS shade at the chest. Basics, built to be felt in the hand.",
     filter: (p) => main(p) && p.category === "tshirts",
   },
-  footwear: {
-    title: "Footwear",
+  shoes: {
+    title: "Shoes",
     eyebrow: "COMMODVS",
     intro:
       "Finished to the same standard. Boots, sneakers, loafers and runners, made with the same weight and restraint as the coats above them.",
-    filter: (p) => main(p) && p.category === "footwear",
+    filter: (p) => main(p) && p.category === "shoes",
   },
-  "women-footwear": {
-    title: "Women's Footwear",
-    eyebrow: "Footwear",
+  "women-shoes": {
+    title: "Women's Shoes",
+    eyebrow: "Shoes",
     intro: "Boots, sneakers and loafers finished to the same standard, for every season.",
     filter: (p) =>
-      main(p) && p.category === "footwear" && (p.gender === "women" || p.gender === "unisex"),
+      main(p) && p.category === "shoes" && (p.gender === "women" || p.gender === "unisex"),
   },
-  "men-footwear": {
-    title: "Men's Footwear",
-    eyebrow: "Footwear",
+  "men-shoes": {
+    title: "Men's Shoes",
+    eyebrow: "Shoes",
     intro: "Chelsea boots, sneakers, loafers and runners, made with the same weight and restraint.",
     filter: (p) =>
-      main(p) && p.category === "footwear" && (p.gender === "men" || p.gender === "unisex"),
+      main(p) && p.category === "shoes" && (p.gender === "men" || p.gender === "unisex"),
   },
   boots: {
     title: "Boots",
-    eyebrow: "Footwear",
+    eyebrow: "Shoes",
     intro: "Clean-lined leather boots, finished to the same standard as the coats above them.",
-    filter: (p) => main(p) && p.category === "footwear" && p.name.toLowerCase().includes("boot"),
+    filter: (p) => main(p) && p.category === "shoes" && p.name.toLowerCase().includes("boot"),
   },
   sneakers: {
     title: "Sneakers",
-    eyebrow: "Footwear",
+    eyebrow: "Shoes",
     intro: "Minimal leather sneakers with no branding on the outside.",
-    filter: (p) => main(p) && p.category === "footwear" && p.name.toLowerCase().includes("sneaker"),
+    filter: (p) => main(p) && p.category === "shoes" && p.name.toLowerCase().includes("sneaker"),
   },
   loafers: {
     title: "Loafers and Runners",
-    eyebrow: "Footwear",
+    eyebrow: "Shoes",
     intro: "Leather loafers and all-weather runners, for every day of the year.",
     filter: (p) =>
       main(p) &&
-      p.category === "footwear" &&
+      p.category === "shoes" &&
       (p.name.toLowerCase().includes("loafer") || p.name.toLowerCase().includes("runner")),
   },
   house: {
@@ -779,11 +881,67 @@ export const shopPages: Record<string, ShopPage> = {
   },
 };
 
+
+// Gender-scoped taxonomy destinations (Ready-to-Wear and Shoes live inside
+// Women and Men; Outerwear is the top-level signature).
+const forGender = (g: Gender) => (p: Product) => main(p) && (p.gender === g || p.gender === "unisex");
+const rtwCats = ["outerwear","knitwear","hoodies","sweatshirts","tailoring","shirts","polo","tshirts","dresses","denim","skirts","swimwear","shorts","blazers"];
+const catPage = (title: string, eyebrow: string, intro: string, cats: string[], g?: Gender): ShopPage => ({
+  title, eyebrow, intro,
+  filter: (p) => main(p) && cats.includes(p.category) && (!g || p.gender === g || p.gender === "unisex"),
+});
+Object.assign(shopPages, {
+  "women-new-in": { title: "Women's New In", eyebrow: "Women", intro: "The newest pieces for women, outerwear leading.", filter: (p: Product) => forGender("women")(p) && Boolean(p.isNew) },
+  "men-new-in": { title: "Men's New In", eyebrow: "Men", intro: "The newest pieces for men, outerwear leading.", filter: (p: Product) => forGender("men")(p) && Boolean(p.isNew) },
+  "women-essentials": catPage("Women's Essentials", "Ready-to-Wear", "The core pieces, built with weight: heavyweight tees, knits, hoodies and trousers.", ["tshirts","knitwear","hoodies","sweatshirts","tailoring"], "women"),
+  "men-essentials": catPage("Men's Essentials", "Ready-to-Wear", "The core pieces, built with weight: heavyweight tees, polos, knits and trousers.", ["tshirts","polo","knitwear","hoodies","sweatshirts","tailoring"], "men"),
+  essentials: catPage("The Essentials", "Ready-to-Wear", "The core pieces, built with weight, in every season.", ["tshirts","polo","knitwear","hoodies","sweatshirts","tailoring"]),
+  "women-coats-jackets": catPage("Women's Coats and Jackets", "Ready-to-Wear", "Architectural coats and jackets, cut like tailoring.", ["outerwear"], "women"),
+  "men-outerwear-coats": catPage("Men's Outerwear and Coats", "Ready-to-Wear", "Overcoats and shells cut like blazers, built to a technical standard.", ["outerwear"], "men"),
+  "women-coats": { title: "Women's Coats", eyebrow: "Outerwear", intro: "Long, architectural coats for women.", filter: (p: Product) => main(p) && p.category === "outerwear" && p.gender === "women" && p.name.toLowerCase().includes("coat") },
+  "women-jackets": { title: "Women's Jackets", eyebrow: "Outerwear", intro: "Architectural jackets for women, for every season.", filter: (p: Product) => main(p) && p.category === "outerwear" && p.gender === "women" && p.name.toLowerCase().includes("jacket") },
+  "men-coats": { title: "Men's Coats", eyebrow: "Outerwear", intro: "Long overcoats for men, cut like tailoring.", filter: (p: Product) => main(p) && p.category === "outerwear" && p.gender === "men" && (p.name.toLowerCase().includes("coat") || p.name.toLowerCase().includes("overcoat")) },
+  "men-jackets": { title: "Men's Jackets", eyebrow: "Outerwear", intro: "Tailored shells and jackets for men, for every season.", filter: (p: Product) => main(p) && p.category === "outerwear" && p.gender === "men" && (p.name.toLowerCase().includes("shell") || p.name.toLowerCase().includes("jacket")) },
+  "women-tshirts-sweatshirts": catPage("Women's T-Shirts and Sweatshirts", "Ready-to-Wear", "Heavyweight tees and sweatshirts, loose, thick and quiet.", ["tshirts","sweatshirts","hoodies"], "women"),
+  "men-tshirts-polos": catPage("Men's T-Shirts and Polos", "Ready-to-Wear", "Heavyweight tees and structured polos with no loud logo.", ["tshirts","polo"], "men"),
+  "women-knitwear": catPage("Women's Knitwear", "Ready-to-Wear", "Dense knits with real weight, in every season.", ["knitwear"], "women"),
+  "men-knitwear-sweatshirts": catPage("Men's Knitwear and Sweatshirts", "Ready-to-Wear", "Dense knits and heavyweight sweatshirts, built to be kept.", ["knitwear","sweatshirts","hoodies"], "men"),
+  dresses: catPage("Dresses", "Ready-to-Wear", "Knit dresses with a clean, architectural line.", ["dresses"], "women"),
+  "women-tops-shirts": catPage("Women's Tops and Shirts", "Ready-to-Wear", "Shirting and tops with structure and substance.", ["shirts","tshirts"], "women"),
+  "women-denim": catPage("Women's Denim", "Ready-to-Wear", "Heavyweight denim with a clean finish.", ["denim"], "women"),
+  "men-denim": catPage("Men's Denim", "Ready-to-Wear", "Heavyweight selvedge denim, quiet and substantial.", ["denim"], "men"),
+  denim: catPage("Denim", "Ready-to-Wear", "Heavyweight denim, built with weight.", ["denim"]),
+  "women-pants-shorts": catPage("Women's Pants and Shorts", "Ready-to-Wear", "Tailored pants and shorts that hold their line.", ["tailoring","shorts"], "women"),
+  "men-pants": catPage("Men's Pants", "Ready-to-Wear", "Substantial trousers cut with a clean drape.", ["tailoring"], "men"),
+  pants: catPage("Pants", "Ready-to-Wear", "Tailored pants that hold their line, in every season.", ["tailoring"]),
+  skirts: catPage("Skirts", "Ready-to-Wear", "Pleated skirts with substance and a clean line.", ["skirts"], "women"),
+  "women-swimwear": catPage("Women's Swimwear", "Ready-to-Wear", "Sculpted swimwear in dense, quality fabric.", ["swimwear"], "women"),
+  "men-swimwear": catPage("Men's Swimwear", "Ready-to-Wear", "Tailored swim shorts with a quiet finish.", ["swimwear"], "men"),
+  swimwear: catPage("Swimwear", "Ready-to-Wear", "Swimwear finished to the same standard.", ["swimwear"]),
+  "men-shirts": catPage("Men's Shirts", "Ready-to-Wear", "Shirting with structure and substance.", ["shirts"], "men"),
+  "men-tailoring": catPage("Men's Tailoring", "Ready-to-Wear", "Blazers and trousers that hold their line.", ["tailoring","blazers"], "men"),
+  "men-blazers-jackets": catPage("Men's Blazers and Jackets", "Ready-to-Wear", "Architectural blazers and tailored jackets.", ["blazers","outerwear"], "men"),
+  blazers: catPage("Blazers and Jackets", "Ready-to-Wear", "Architectural blazers, cut with discipline.", ["blazers"]),
+  "women-boots": { title: "Women's Boots", eyebrow: "Shoes", intro: "Clean-lined leather boots, finished to the same standard.", filter: (p: Product) => forGender("women")(p) && p.category === "shoes" && p.name.toLowerCase().includes("boot") },
+  "men-boots": { title: "Men's Boots", eyebrow: "Shoes", intro: "Chelsea and leather boots, finished to the same standard.", filter: (p: Product) => forGender("men")(p) && p.category === "shoes" && p.name.toLowerCase().includes("boot") },
+  "women-sneakers": { title: "Women's Sneakers", eyebrow: "Shoes", intro: "Minimal leather sneakers with no branding on the outside.", filter: (p: Product) => forGender("women")(p) && p.category === "shoes" && p.name.toLowerCase().includes("sneaker") },
+  "men-sneakers": { title: "Men's Sneakers", eyebrow: "Shoes", intro: "Minimal leather sneakers with no branding on the outside.", filter: (p: Product) => forGender("men")(p) && p.category === "shoes" && p.name.toLowerCase().includes("sneaker") },
+  "women-loafers": { title: "Women's Loafers", eyebrow: "Shoes", intro: "Clean leather loafers with a substantial sole.", filter: (p: Product) => forGender("women")(p) && p.category === "shoes" && p.name.toLowerCase().includes("loafer") },
+  "men-loafers": { title: "Men's Loafers", eyebrow: "Shoes", intro: "Clean leather loafers with a substantial sole.", filter: (p: Product) => forGender("men")(p) && p.category === "shoes" && p.name.toLowerCase().includes("loafer") },
+  "women-runners": { title: "Women's Runners", eyebrow: "Shoes", intro: "All-weather runners built for the city.", filter: (p: Product) => forGender("women")(p) && p.category === "shoes" && p.name.toLowerCase().includes("runner") },
+  "men-runners": { title: "Men's Runners", eyebrow: "Shoes", intro: "All-weather runners built for the city.", filter: (p: Product) => forGender("men")(p) && p.category === "shoes" && p.name.toLowerCase().includes("runner") },
+  runners: { title: "Runners", eyebrow: "Shoes", intro: "All-weather runners built for the city, every day of the year.", filter: (p: Product) => main(p) && p.category === "shoes" && p.name.toLowerCase().includes("runner") },
+  "imperial-ready-to-wear": { title: "Imperial Ready-to-Wear", eyebrow: "COMMODVS Imperial", intro: "Ceremonial tailoring and dense cashmere from the ultra-luxury branch.", filter: (p: Product) => imp(p) && ["tailoring","cashmere"].includes(p.category) },
+});
+
 // Legacy bookmarks keep working.
 shopPages["new-arrivals"] = shopPages["new-in"]!;
 shopPages["classic"] = shopPages["house"]!;
 shopPages["accessories"] = shopPages["leather"]!;
 shopPages["polo"] = shopPages["shirts"]!;
+shopPages["footwear"] = shopPages["shoes"]!;
+shopPages["women-footwear"] = shopPages["women-shoes"]!;
+shopPages["men-footwear"] = shopPages["men-shoes"]!;
 
 export const formatCAD = (n: number) =>
   new Intl.NumberFormat("en-CA", {
@@ -801,8 +959,15 @@ const synonyms: Record<string, string[]> = {
   polo: ["shirt"],
   leather: ["bag", "weekender", "travel"],
   hoodies: ["hoodie", "sweatshirt", "fleece"],
-  footwear: ["shoes", "shoe", "boots", "boot", "sneakers", "sneaker", "loafers", "loafer", "runner", "runners"],
+  shoes: ["footwear", "shoes", "shoe", "boots", "boot", "sneakers", "sneaker", "loafers", "loafer", "runner", "runners"],
   tshirts: ["tshirt", "tee", "t-shirt", "shirt"],
+  dresses: ["dress"],
+  denim: ["jeans", "jean"],
+  skirts: ["skirt"],
+  swimwear: ["swim", "swimsuit"],
+  blazers: ["blazer", "jacket"],
+  sweatshirts: ["sweatshirt", "crew"],
+  shorts: ["short"],
   women: ["woman", "womens"],
   men: ["man", "mens"],
   house: ["commodvs", "main"],

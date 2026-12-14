@@ -15,7 +15,7 @@
   2026-12-13: very similar to Moncler, more accessible; thick and quality
   is the through-line across ready to wear, e.g. loose heavyweight tees
   with a subtle chest mark, sweaters, hoodies, trousers, and all kinds
-  of footwear), between Moncler and
+  of shoes), between Moncler and
   Zara, not fast fashion. "True luxury craft without the heritage markup."
   No loud arm patches or bulky logos; architectural blazer-like silhouettes
   over suit or evening wear; hyper-technical specs stated plainly.
@@ -31,7 +31,10 @@
 - No inventory or product grid on the homepage, and no prices there.
 - Keep category menu definitions in src/data/navigation.ts and derive scoped
   catalog destinations from them so desktop and mobile links stay consistent.
-  Every navigation destination must have real products.
+  Every navigation destination must have real products. Taxonomy (2026-12-13):
+  top nav Women | Men | Outerwear | Imperial; Ready-to-Wear and Shoes are
+  column headers inside Women/Men, never top-level; it is Shoes, not Footwear
+  (legacy /shop/footwear alias kept).
 - Treat house and imperial as catalog classifications, preserve product IDs
   for cart compatibility, and keep legacy Classic bookmarks working as the
   main collection. Imperial appears only through Imperial destinations;

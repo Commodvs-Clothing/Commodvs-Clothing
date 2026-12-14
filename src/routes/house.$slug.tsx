@@ -41,7 +41,7 @@ const pages: Record<string, HousePage> = {
         heading: "Built with weight",
         body: [
           "Essentials, elevated. Heavy cotton, dense knits, relaxed cuts: a t-shirt with presence, loose and heavyweight with a quiet COMMODVS shade at the chest, a hoodie with structure, a trouser that holds its line. Basics, built to be felt in the hand.",
-          "Footwear is finished to the same standard. Boots, sneakers, loafers and runners, made with the same weight and restraint as the coats above them, in every season.",
+          "Shoes are finished to the same standard. Boots, sneakers, loafers and runners, made with the same weight and restraint as the coats above them, in every season.",
         ],
       },
       {
@@ -62,7 +62,7 @@ const pages: Record<string, HousePage> = {
         heading: "Why the house exists",
         body: [
           "On one side, heritage luxury charges for a century of mythology and marks the garment with a patch so the room knows. On the other, fast fashion copies the shape and abandons the standard. Between them, there was no house making a serious, temperature-rated coat cut like a blazer, priced for the craft itself.",
-          "COMMODVS, the House of COMMODVS, was founded to be that house. Outerwear leads because that is where the idea is sharpest. Ready to wear and footwear follow, held to the same standard in every season.",
+          "COMMODVS, the House of COMMODVS, was founded to be that house. Outerwear leads because that is where the idea is sharpest. Ready-to-wear and shoes follow, held to the same standard in every season.",
         ],
       },
       {

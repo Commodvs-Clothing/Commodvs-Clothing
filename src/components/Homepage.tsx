@@ -224,7 +224,7 @@ export function HomepageContent() {
             className="aspect-[4/5] w-full object-cover"
           />
           <div className="max-w-md">
-            <p className="eyebrow text-muted-foreground">Ready to Wear, All Season</p>
+            <p className="eyebrow text-muted-foreground">Ready-to-Wear, All Season</p>
             <h2 className="display mt-5 text-4xl md:text-5xl">Essentials, elevated.</h2>
             <p className="body-copy mt-7 text-muted-foreground">
               Heavy cotton, dense knits, relaxed cuts. A t-shirt with presence, a hoodie with
@@ -232,7 +232,8 @@ export function HomepageContent() {
               heavyweight tee is loose and thick, with a quiet COMMODVS shade at the chest.
             </p>
             <div className="mt-9 flex flex-wrap gap-x-10 gap-y-4">
-              <Cta slug="ready-to-wear">Discover Ready to Wear</Cta>
+              <Cta slug="women-ready-to-wear">Women's Ready-to-Wear</Cta>
+              <Cta slug="men-ready-to-wear">Men's Ready-to-Wear</Cta>
               <Cta slug="tshirts">The Heavyweight Tee</Cta>
             </div>
           </div>
@@ -278,19 +279,20 @@ export function HomepageContent() {
         </div>
       </section>
 
-      {/* Footwear */}
+      {/* Shoes */}
       <section className="bg-ivory">
         <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-16 md:py-32">
           <div className="max-w-md">
-            <p className="eyebrow text-muted-foreground">Footwear</p>
+            <p className="eyebrow text-muted-foreground">Shoes</p>
             <h2 className="display mt-5 text-4xl md:text-5xl">Finished to the same standard.</h2>
             <p className="body-copy mt-7 text-muted-foreground">
               Boots, sneakers, loafers and runners, made with the same weight and restraint as the
               coats above them.
             </p>
             <div className="mt-9 flex flex-wrap gap-x-10 gap-y-4">
-              <Cta slug="footwear">Discover Footwear</Cta>
-              <Cta slug="boots">Boots</Cta>
+              <Cta slug="women-shoes">Women's Shoes</Cta>
+              <Cta slug="men-shoes">Men's Shoes</Cta>
+              
             </div>
           </div>
           <img

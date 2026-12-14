@@ -20,7 +20,7 @@ describe("COMMODVS catalogue after the design reset", () => {
     ]) {
       expect(ids).toContain(id);
     }
-    expect(catalog.house).toHaveLength(18);
+    expect(catalog.house).toHaveLength(29);
     expect(catalog.imperial).toHaveLength(4);
   });
 
@@ -38,7 +38,7 @@ describe("COMMODVS catalogue after the design reset", () => {
   });
 
   it("excludes Imperial from the house collection and gender pages", () => {
-    for (const slug of ["house", "women", "men", "outerwear", "new-in", "layering", "ready-to-wear", "footwear", "sweaters", "hoodies", "boots", "sneakers", "tshirts", "loafers"]) {
+    for (const slug of ["house", "women", "men", "outerwear", "new-in", "layering", "ready-to-wear", "shoes", "dresses", "denim", "skirts", "swimwear", "blazers", "sweaters", "hoodies", "boots", "sneakers", "tshirts", "loafers"]) {
       const page = shopPages[slug];
       expect(page).toBeDefined();
       const results = allProducts.filter(page!.filter);
@@ -75,24 +75,29 @@ describe("COMMODVS catalogue after the design reset", () => {
     }
   });
 
-  it("has ready to wear and footwear in the main band, Imperial excluded", () => {
+  it("has ready-to-wear and shoes in the main band, Imperial excluded", () => {
     for (const slug of ["ready-to-wear", "women-ready-to-wear", "men-ready-to-wear"]) {
       const results = allProducts.filter(shopPages[slug]!.filter);
       expect(results.length, slug).toBeGreaterThan(2);
-      expect(results.every((p) => p.category !== "outerwear" && p.category !== "footwear")).toBe(true);
+      expect(results.every((p) => p.category !== "shoes")).toBe(true);
     }
-    for (const slug of ["footwear", "women-footwear", "men-footwear", "boots", "sneakers", "loafers"]) {
+    for (const slug of ["shoes", "women-shoes", "men-shoes", "boots", "sneakers", "loafers", "runners", "footwear"]) {
       const results = allProducts.filter(shopPages[slug]!.filter);
       expect(results.length, slug).toBeGreaterThan(0);
-      expect(results.every((p) => p.category === "footwear" && p.price >= 300 && p.price <= 1500)).toBe(true);
+      expect(results.every((p) => p.category === "shoes" && p.price >= 300 && p.price <= 1500)).toBe(true);
     }
-    expect(navItems.map((i) => i.slug)).toEqual([
-      "women",
-      "men",
-      "outerwear",
-      "ready-to-wear",
-      "footwear",
-      "imperial",
+    expect(navItems.map((i) => i.slug)).toEqual(["women", "men", "outerwear", "imperial"]);
+    // Ready-to-Wear and Shoes are headers inside Women/Men, not top-level.
+    for (const gender of ["women", "men"]) {
+      const titles = megaMenus[gender]!.groups.map((g) => g.title);
+      expect(titles).toContain("Ready-to-Wear");
+      expect(titles).toContain("Shoes");
+      expect(titles).not.toContain("Footwear");
+    }
+    expect(megaMenus["outerwear"]!.groups.map((g) => g.title)).toEqual([
+      "Women's Outerwear",
+      "Men's Outerwear",
+      "The House",
     ]);
   });
 
