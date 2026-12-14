@@ -20,7 +20,7 @@ describe("COMMODVS catalogue after the design reset", () => {
     ]) {
       expect(ids).toContain(id);
     }
-    expect(catalog.house).toHaveLength(15);
+    expect(catalog.house).toHaveLength(18);
     expect(catalog.imperial).toHaveLength(4);
   });
 
@@ -38,7 +38,7 @@ describe("COMMODVS catalogue after the design reset", () => {
   });
 
   it("excludes Imperial from the house collection and gender pages", () => {
-    for (const slug of ["house", "women", "men", "outerwear", "new-in", "layering", "ready-to-wear", "footwear", "sweaters", "hoodies", "boots", "sneakers"]) {
+    for (const slug of ["house", "women", "men", "outerwear", "new-in", "layering", "ready-to-wear", "footwear", "sweaters", "hoodies", "boots", "sneakers", "tshirts", "loafers"]) {
       const page = shopPages[slug];
       expect(page).toBeDefined();
       const results = allProducts.filter(page!.filter);
@@ -81,7 +81,7 @@ describe("COMMODVS catalogue after the design reset", () => {
       expect(results.length, slug).toBeGreaterThan(2);
       expect(results.every((p) => p.category !== "outerwear" && p.category !== "footwear")).toBe(true);
     }
-    for (const slug of ["footwear", "women-footwear", "men-footwear", "boots", "sneakers"]) {
+    for (const slug of ["footwear", "women-footwear", "men-footwear", "boots", "sneakers", "loafers"]) {
       const results = allProducts.filter(shopPages[slug]!.filter);
       expect(results.length, slug).toBeGreaterThan(0);
       expect(results.every((p) => p.category === "footwear" && p.price >= 300 && p.price <= 1500)).toBe(true);

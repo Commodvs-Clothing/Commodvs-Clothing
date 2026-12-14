@@ -56,6 +56,7 @@ export const megaMenus: Record<
           shop("All Women's Ready to Wear", "women-ready-to-wear"),
           shop("Sweaters", "sweaters"),
           shop("Hoodies", "hoodies"),
+          shop("T-Shirts", "tshirts"),
           shop("Trousers", "trousers"),
         ],
       },
@@ -97,6 +98,7 @@ export const megaMenus: Record<
           shop("All Men's Ready to Wear", "men-ready-to-wear"),
           shop("Sweaters", "sweaters"),
           shop("Hoodies", "hoodies"),
+          shop("T-Shirts", "tshirts"),
           shop("Shirts and Polos", "shirts"),
           shop("Trousers", "trousers"),
         ],
@@ -156,7 +158,7 @@ export const megaMenus: Record<
   },
   "ready-to-wear": {
     image: readyToWearImage,
-    caption: "Layers, Looking Cool and Feeling Warm",
+    caption: "All Season, All Weather",
     alt: "Woman wearing cream COMMODVS knitwear",
     featuredSlug: "ready-to-wear",
     groups: [
@@ -171,6 +173,7 @@ export const megaMenus: Record<
       {
         title: "Tops and Tailoring",
         links: [
+          shop("T-Shirts", "tshirts"),
           shop("Shirts and Polos", "shirts"),
           shop("Trousers", "trousers"),
           shop("All Tailoring", "tailoring"),
@@ -196,7 +199,7 @@ export const megaMenus: Record<
   },
   footwear: {
     image: footwearImage,
-    caption: "Made to Finish the Long Coat",
+    caption: "All Kinds of Shoes, All Weather",
     alt: "COMMODVS leather goods in espresso tones",
     featuredSlug: "footwear",
     groups: [
@@ -205,6 +208,7 @@ export const megaMenus: Record<
         links: [
           shop("Boots", "boots"),
           shop("Sneakers", "sneakers"),
+          shop("Loafers and Runners", "loafers"),
           shop("All Footwear", "footwear"),
         ],
       },

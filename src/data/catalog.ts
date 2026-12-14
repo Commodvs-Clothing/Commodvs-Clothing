@@ -214,7 +214,7 @@ const house: Product[] = [
     category: "knitwear",
     gender: "women",
     description:
-      "A heavyweight crew sweater made for cold days and colder evenings. Thick enough to wear on its own when the air turns, clean enough to sit under a long coat.",
+      "A heavyweight crew sweater with real substance. Thick, structured and made to be kept, worn on its own or under a long coat in any season.",
     spec: "Illustrative standard: dense heavyweight knit, ribbed collar and cuffs, made to layer without bulk at the shoulder.",
     images: [knit, tKnit],
     imageAlt: "Cream heavyweight COMMODVS crew sweater",
@@ -235,8 +235,8 @@ const house: Product[] = [
     category: "knitwear",
     gender: "men",
     description:
-      "A close, warm roll neck for the layer closest to the cold. Worn under an overcoat in deep winter, or on its own when it is only chilly.",
-    spec: "Illustrative standard: thermal knit structure, close rib at the collar, breathable through heated interiors.",
+      "A close, substantial roll neck with the weight the house is known for. Worn under an overcoat, or on its own whenever the day calls for it.",
+    spec: "Illustrative standard: dense knit structure, close rib at the collar, breathable enough for all-day wear.",
     images: [crewneck, tCashmere],
     imageAlt: "Man wearing a warm COMMODVS roll neck sweater",
     sizes: ["S", "M", "L", "XL"],
@@ -256,7 +256,7 @@ const house: Product[] = [
     category: "hoodies",
     gender: "unisex",
     description:
-      "A structured heavyweight hoodie with the discipline of the coats above it. No graphic, no loud logo, just weight, warmth and a clean line.",
+      "A structured heavyweight hoodie with the discipline of the coats above it. No graphic, no loud logo, just weight, quality and a clean line, in every season.",
     spec: "Illustrative standard: heavyweight brushed fleece, double-layer hood, ribbed side gussets for movement.",
     images: [tKnit, knit],
     imageAlt: "COMMODVS heavyweight layered knit worn in cold weather",
@@ -278,7 +278,7 @@ const house: Product[] = [
     category: "tailoring",
     gender: "men",
     description:
-      "A warm wool trouser cut with a clean drape, made to be worn under long outerwear through the cold months.",
+      "A substantial wool trouser cut with a clean drape, made to be worn with everything from a heavyweight tee to a long overcoat.",
     images: [trouser, tTailoring],
     imageAlt: "Stone COMMODVS wool trousers",
     sizes: ["30", "32", "34", "36", "38"],
@@ -291,14 +291,14 @@ const house: Product[] = [
   },
   {
     id: "cl-winter-boot",
-    name: "The Winter Boot",
+    name: "The Leather Boot",
     price: 890,
     collection: "house",
     category: "footwear",
     gender: "women",
     description:
-      "A tall, clean-lined winter boot made to finish the long coat. Quiet hardware, a considered sole, and warmth where the cold gets in first.",
-    spec: "Illustrative standard: insulated lining, water resistant leather, high-traction outsole for icy pavement.",
+      "A tall, clean-lined leather boot made to finish the long coat, in any weather. Quiet hardware and a considered sole.",
+    spec: "Illustrative standard: full-grain water resistant leather, cushioned footbed, high-traction outsole for all weather.",
     images: [tLeather, weekender],
     imageAlt: "COMMODVS leather goods in espresso tones",
     sizes: ["36", "37", "38", "39", "40", "41"],
@@ -318,8 +318,8 @@ const house: Product[] = [
     category: "footwear",
     gender: "men",
     description:
-      "A sharp Chelsea boot cut to sit under tailored trousers and long overcoats alike. Built for wet pavement and cold platforms.",
-    spec: "Illustrative standard: water resistant leather, insulated footbed, high-traction outsole.",
+      "A sharp Chelsea boot cut to sit under tailored trousers and long overcoats alike. Built for all weather, all year.",
+    spec: "Illustrative standard: water resistant leather, cushioned footbed, high-traction outsole.",
     images: [tLeather, tTailoring],
     imageAlt: "COMMODVS leather and tailoring in dark tones",
     sizes: ["40", "41", "42", "43", "44", "45", "46"],
@@ -339,13 +339,76 @@ const house: Product[] = [
     category: "footwear",
     gender: "unisex",
     description:
-      "A minimal court sneaker in full-grain leather. No branding on the outside, made to work with tailoring as easily as with a hoodie.",
+      "A minimal court sneaker in thick full-grain leather. No branding on the outside, made to work with tailoring as easily as with a hoodie, in every season.",
     images: [tTailoring, tLeather],
     imageAlt: "COMMODVS tailoring worn with minimal footwear",
     sizes: ["36", "38", "40", "42", "44", "46"],
     colours: [
       { name: "White", swatch: "#f4f2ec" },
       { name: "Stone", swatch: "#d8d1c5" },
+    ],
+    inventory: null,
+    isNew: true,
+  },
+  {
+    id: "cl-heavyweight-tee",
+    name: "The Heavyweight T-Shirt",
+    price: 320,
+    collection: "house",
+    category: "tshirts",
+    gender: "unisex",
+    description:
+      "A regular black short-sleeve t-shirt, loose and thick, with a subtle COMMODVS shade mark on the chest. No loud logo, just heavyweight cotton with real substance, for every season.",
+    spec: "Illustrative standard: heavyweight cotton jersey, loose cut, ribbed collar that keeps its shape.",
+    images: [tPolo, polo],
+    imageAlt: "COMMODVS heavyweight t-shirt in dark tones",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colours: [
+      { name: "Black", swatch: "#151515" },
+      { name: "White", swatch: "#f4f2ec" },
+      { name: "Stone", swatch: "#d8d1c5" },
+    ],
+    inventory: null,
+    labels: ["New"],
+    isNew: true,
+  },
+  {
+    id: "cl-leather-loafer",
+    name: "The Leather Loafer",
+    price: 620,
+    collection: "house",
+    category: "footwear",
+    gender: "unisex",
+    description:
+      "A clean leather loafer with a substantial sole and no visible branding. Dressed up with tailoring or down with a heavyweight tee, in any season.",
+    spec: "Illustrative standard: full-grain leather, cushioned footbed, all-weather outsole.",
+    images: [tLeather, tTailoring],
+    imageAlt: "COMMODVS leather goods in espresso tones",
+    sizes: ["36", "38", "40", "42", "44", "46"],
+    colours: [
+      { name: "Black", swatch: "#151515" },
+      { name: "Espresso", swatch: "#3e2a1f" },
+    ],
+    inventory: null,
+    labels: ["New"],
+    isNew: true,
+  },
+  {
+    id: "cl-runner",
+    name: "The Runner",
+    price: 480,
+    collection: "house",
+    category: "footwear",
+    gender: "unisex",
+    description:
+      "An all-weather runner with a thick, cushioned sole and a quiet upper. Built for the city, every day of the year.",
+    spec: "Illustrative standard: breathable technical upper, cushioned midsole, high-traction outsole.",
+    images: [tTailoring, tLeather],
+    imageAlt: "COMMODVS tailoring worn with minimal footwear",
+    sizes: ["36", "38", "40", "42", "44", "46"],
+    colours: [
+      { name: "Stone", swatch: "#d8d1c5" },
+      { name: "Black", swatch: "#151515" },
     ],
     inventory: null,
     isNew: true,
@@ -587,73 +650,79 @@ export const shopPages: Record<string, ShopPage> = {
   },
   "ready-to-wear": {
     title: "Ready to Wear",
-    eyebrow: "Layers, Looking Cool and Feeling Warm",
+    eyebrow: "All Season, All Weather",
     intro:
-      "Sweaters, hoodies, thick tops and trousers made for chilly days, worn under the coats or on their own. The outerwear approach, applied to everything underneath.",
+      "All season, all weather. T-shirts, sweaters, hoodies and trousers with the same thick, quality-first approach as the outerwear, worn under the coats or on their own.",
     filter: (p) =>
-      main(p) && ["knitwear", "hoodies", "tailoring", "shirts", "polo"].includes(p.category),
+      main(p) && ["knitwear", "hoodies", "tailoring", "shirts", "polo", "tshirts"].includes(p.category),
   },
   "women-ready-to-wear": {
     title: "Women's Ready to Wear",
     eyebrow: "Ready to Wear",
-    intro: "Heavyweight knits, hoodies and trousers for cold days, cut to layer under long coats.",
+    intro: "Heavyweight tees, knits, hoodies and trousers, cut with substance for every season.",
     filter: (p) =>
       main(p) &&
-      ["knitwear", "hoodies", "tailoring", "shirts", "polo"].includes(p.category) &&
+      ["knitwear", "hoodies", "tailoring", "shirts", "polo", "tshirts"].includes(p.category) &&
       (p.gender === "women" || p.gender === "unisex"),
   },
   "men-ready-to-wear": {
     title: "Men's Ready to Wear",
     eyebrow: "Ready to Wear",
-    intro: "Thermal knits, hoodies, shirting and wool trousers, made to sit under architectural outerwear.",
+    intro: "Heavyweight tees, knits, hoodies, shirting and wool trousers, made with the same quality as the outerwear.",
     filter: (p) =>
       main(p) &&
-      ["knitwear", "hoodies", "tailoring", "shirts", "polo"].includes(p.category) &&
+      ["knitwear", "hoodies", "tailoring", "shirts", "polo", "tshirts"].includes(p.category) &&
       (p.gender === "men" || p.gender === "unisex"),
   },
   sweaters: {
     title: "Sweaters",
     eyebrow: "Ready to Wear",
-    intro: "Thick, warm sweaters for when it is still chilly outside. Heavyweight knits with a clean line.",
+    intro: "Thick, quality sweaters with real weight. Heavyweight knits with a clean line, all year round.",
     filter: (p) => main(p) && p.category === "knitwear",
   },
   hoodies: {
     title: "Hoodies",
     eyebrow: "Ready to Wear",
-    intro: "Heavyweight hoodies with no graphic and no loud logo. Weight, warmth and structure.",
+    intro: "Heavyweight hoodies with no graphic and no loud logo. Weight, quality and structure.",
     filter: (p) => main(p) && p.category === "hoodies",
   },
   trousers: {
     title: "Trousers",
     eyebrow: "Ready to Wear",
-    intro: "Warm tailored trousers cut to be worn under long outerwear through the cold months.",
+    intro: "Substantial tailored trousers cut to be worn with everything, in every season.",
     filter: (p) => main(p) && p.category === "tailoring",
+  },
+  tshirts: {
+    title: "T-Shirts",
+    eyebrow: "Ready to Wear",
+    intro: "Loose, thick heavyweight t-shirts with a subtle COMMODVS shade mark. All season, all weather.",
+    filter: (p) => main(p) && p.category === "tshirts",
   },
   footwear: {
     title: "Footwear",
     eyebrow: "COMMODVS",
     intro:
-      "Boots and sneakers made to finish the long coat. Quiet on the outside, built for cold pavement.",
+      "All kinds of shoes, for all weather: boots, sneakers, loafers and runners made to finish the look. Quiet on the outside, built to last.",
     filter: (p) => main(p) && p.category === "footwear",
   },
   "women-footwear": {
     title: "Women's Footwear",
     eyebrow: "Footwear",
-    intro: "Winter boots and court sneakers, made to work with long coats and tailored trousers.",
+    intro: "Boots, sneakers and loafers for every season, made to work with long coats and tailored trousers.",
     filter: (p) =>
       main(p) && p.category === "footwear" && (p.gender === "women" || p.gender === "unisex"),
   },
   "men-footwear": {
     title: "Men's Footwear",
     eyebrow: "Footwear",
-    intro: "Chelsea boots and court sneakers for wet pavement, cold platforms and long coats.",
+    intro: "Chelsea boots, sneakers, loafers and runners for all weather, all year.",
     filter: (p) =>
       main(p) && p.category === "footwear" && (p.gender === "men" || p.gender === "unisex"),
   },
   boots: {
     title: "Boots",
     eyebrow: "Footwear",
-    intro: "Insulated, clean-lined boots for icy pavement and sub-zero streets.",
+    intro: "Clean-lined leather boots for all weather, made to finish the long coat.",
     filter: (p) => main(p) && p.category === "footwear" && p.name.toLowerCase().includes("boot"),
   },
   sneakers: {
@@ -661,6 +730,15 @@ export const shopPages: Record<string, ShopPage> = {
     eyebrow: "Footwear",
     intro: "Minimal leather sneakers with no branding on the outside.",
     filter: (p) => main(p) && p.category === "footwear" && p.name.toLowerCase().includes("sneaker"),
+  },
+  loafers: {
+    title: "Loafers and Runners",
+    eyebrow: "Footwear",
+    intro: "Leather loafers and all-weather runners, for every day of the year.",
+    filter: (p) =>
+      main(p) &&
+      p.category === "footwear" &&
+      (p.name.toLowerCase().includes("loafer") || p.name.toLowerCase().includes("runner")),
   },
   house: {
     title: "The Collection",
@@ -723,7 +801,8 @@ const synonyms: Record<string, string[]> = {
   polo: ["shirt"],
   leather: ["bag", "weekender", "travel"],
   hoodies: ["hoodie", "sweatshirt", "fleece"],
-  footwear: ["shoes", "shoe", "boots", "boot", "sneakers", "sneaker"],
+  footwear: ["shoes", "shoe", "boots", "boot", "sneakers", "sneaker", "loafers", "loafer", "runner", "runners"],
+  tshirts: ["tshirt", "tee", "t-shirt", "shirt"],
   women: ["woman", "womens"],
   men: ["man", "mens"],
   house: ["commodvs", "main"],

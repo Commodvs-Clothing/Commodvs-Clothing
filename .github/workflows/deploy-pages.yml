@@ -39,7 +39,7 @@ jobs:
           for route in pre-rebuild account checkout \
             shop/new-in shop/women shop/men shop/outerwear shop/layering \
             shop/ready-to-wear shop/footwear shop/sweaters shop/hoodies \
-            shop/trousers shop/boots shop/sneakers shop/women-outerwear \
+            shop/trousers shop/boots shop/sneakers shop/tshirts shop/loafers shop/women-outerwear \
             shop/men-outerwear shop/women-ready-to-wear shop/men-ready-to-wear \
             shop/women-footwear shop/men-footwear shop/knitwear shop/tailoring \
             shop/shirts shop/house \
