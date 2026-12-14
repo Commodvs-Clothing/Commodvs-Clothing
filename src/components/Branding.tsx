@@ -146,46 +146,46 @@ const cmdsForms = [
 
 const shortForms = [
   {
-    name: "Option A. CDMS horizontal",
+    name: "Option A. CMDS horizontal",
     note: "Letterspaced, for chest marks, labels, packaging and wide spaces.",
-    file: "cdms-horizontal",
+    file: "cmds-horizontal",
     mark: (
-      <span className="font-logo text-6xl font-semibold tracking-[0.28em] pl-[0.28em]">CDMS</span>
+      <span className="font-logo text-6xl font-semibold tracking-[0.28em] pl-[0.28em]">CMDS</span>
     ),
   },
   {
-    name: "Option B. CDMS stacked",
-    note: "Reads at favicon and avatar size. The site favicon now uses this stacked design rearranged to CMDS, CM over DS.",
-    file: "cdms-stacked",
+    name: "Option B. CMDS stacked",
+    note: "Reads at favicon and avatar size. This stacked CMDS design, CM over DS, is the site favicon.",
+    file: "cmds-stacked",
     recommended: false,
     mark: (
       <span className="flex h-44 w-44 flex-col items-center justify-center border border-current">
         <span className="font-logo text-5xl font-semibold leading-[1.05] tracking-[0.12em] pl-[0.12em]">
-          CD
+          CM
         </span>
         <span className="font-logo text-5xl font-semibold leading-[1.05] tracking-[0.12em] pl-[0.12em]">
-          MS
+          DS
         </span>
       </span>
     ),
   },
   {
-    name: "Option C. CDMS in a circle",
+    name: "Option C. CMDS in a circle",
     note: "For seals, buttons, hangtags and stamps.",
-    file: "cdms-circle",
+    file: "cmds-circle",
     mark: (
       <span className="flex h-44 w-44 items-center justify-center rounded-full border border-current">
-        <span className="font-logo text-3xl font-semibold tracking-[0.18em] pl-[0.18em]">CDMS</span>
+        <span className="font-logo text-3xl font-semibold tracking-[0.18em] pl-[0.18em]">CMDS</span>
       </span>
     ),
   },
   {
-    name: "Option D. CDMS with rule",
+    name: "Option D. CMDS with rule",
     note: "For documents, receipts and quiet sign-offs.",
-    file: "cdms-rule",
+    file: "cmds-rule",
     mark: (
       <span className="inline-flex flex-col items-center">
-        <span className="font-logo text-6xl font-semibold tracking-[0.28em] pl-[0.28em]">CDMS</span>
+        <span className="font-logo text-6xl font-semibold tracking-[0.28em] pl-[0.28em]">CMDS</span>
         <span className="mt-4 h-px w-40 bg-current" />
       </span>
     ),
@@ -200,8 +200,7 @@ export function BrandingPage() {
       <p className="body-copy mt-7 max-w-2xl text-muted-foreground">
         The house marks, in black and in white. The Cinzel wordmark is final and is never redrawn,
         stretched or recoloured. The short form is CMDS, the consonants of COMMODVS in order, for
-        places the full name cannot go. The earlier CDMS options stay below for comparison until
-        the house settles the mark.
+        places the full name cannot go. All options stay below for comparison until the house settles the mark.
       </p>
 
       <h2 className="display mt-20 text-3xl">Primary wordmark</h2>
@@ -252,9 +251,9 @@ export function BrandingPage() {
         ))}
       </div>
 
-      <h2 className="display mt-20 text-3xl">Earlier options: CDMS</h2>
+      <h2 className="display mt-20 text-3xl">Earlier options: CMDS</h2>
       <p className="body-copy mt-4 max-w-2xl text-muted-foreground">
-        The first four options, kept for comparison and removed once the CMDS mark is settled.
+        The first four options, kept for comparison and removed once the mark is settled.
         Option B, the stacked design, is the site favicon, rearranged to CMDS: CM over DS.
       </p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">

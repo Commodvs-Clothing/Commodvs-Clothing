@@ -103,6 +103,9 @@ jobs:
           # of hashed assets. One deliberate exception: the deleted font
           # sample page shell, removed so its URL stops serving.
           rm -rf publish/sample-quicksand
+          # Renamed branding downloads: old CDMS-lettered files removed
+          # so no stale lettering stays live at a direct URL.
+          rm -f publish/branding/cdms-*.svg
           rsync -a snapshot/ publish/
           cd publish
           git add -A
