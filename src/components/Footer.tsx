@@ -109,12 +109,12 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="pt-14 [container-type:inline-size]" aria-hidden>
-          <p className="whitespace-nowrap font-logo text-[clamp(2.5rem,14cqw,13rem)] font-semibold leading-[0.95] tracking-[0.04em] text-paper">
+        <div className="pt-28 [container-type:inline-size] md:pt-44" aria-hidden>
+          <p className="whitespace-nowrap font-logo text-[clamp(2.5rem,14cqw,13rem)] font-semibold leading-[0.95] tracking-[0.04em] text-paper/20">
             COMMODVS
           </p>
         </div>
-        <p className="pb-8 pt-6 text-xs text-paper/50">
+        <p className="pb-6 pt-4 text-xs text-paper/50">
           © {new Date().getFullYear()} The House of COMMODVS. Preview site, prices and
           specifications are illustrative.
         </p>
