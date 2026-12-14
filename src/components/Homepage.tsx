@@ -213,7 +213,7 @@ export function HomepageContent() {
       </section>
 
       {/* Ready to wear */}
-      <section className="bg-paper">
+      <section className="border-t border-border bg-paper">
         <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-16 md:py-32">
           <img
             src={editorial}
@@ -280,7 +280,7 @@ export function HomepageContent() {
       </section>
 
       {/* Shoes */}
-      <section className="bg-ivory">
+      <section className="border-t border-border bg-ivory">
         <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-16 md:py-32">
           <div className="max-w-md">
             <p className="eyebrow text-muted-foreground">Shoes</p>
