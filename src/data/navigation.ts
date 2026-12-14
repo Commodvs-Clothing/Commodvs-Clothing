@@ -158,7 +158,7 @@ export const megaMenus: Record<
   },
   "ready-to-wear": {
     image: readyToWearImage,
-    caption: "All Season, All Weather",
+    caption: "Essentials, Elevated",
     alt: "Woman wearing cream COMMODVS knitwear",
     featuredSlug: "ready-to-wear",
     groups: [
@@ -199,7 +199,7 @@ export const megaMenus: Record<
   },
   footwear: {
     image: footwearImage,
-    caption: "All Kinds of Shoes, All Weather",
+    caption: "Finished to the Same Standard",
     alt: "COMMODVS leather goods in espresso tones",
     featuredSlug: "footwear",
     groups: [

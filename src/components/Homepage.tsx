@@ -7,10 +7,11 @@ import tCashmere from "@/assets/t-cashmere.jpg";
 import tKnit from "@/assets/t-knit.jpg";
 import tOuterwear from "@/assets/t-outerwear.jpg";
 import tTailoring from "@/assets/t-tailoring.jpg";
+import tLeather from "@/assets/t-leather.jpg";
 
 /**
  * The COMMODVS homepage sections. No inventory, no prices: editorial
- * tiles and philosophy only, in the Moncler rhythm.
+ * tiles and philosophy only, in an editorial rhythm.
  */
 function Cta({
   slug,
@@ -51,8 +52,8 @@ export function HomepageContent() {
             Tailored for sub-zero.
           </h1>
           <p className="body-copy mt-5 max-w-md text-paper/90">
-            Architectural outerwear with hyper-technical standards, cut to work over a suit or
-            evening wear.
+            Architectural silhouettes, technical warmth, no patch and no bulky logo. The cut is
+            the logo.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
             <Cta slug="women-outerwear">Shop Women</Cta>
@@ -68,9 +69,9 @@ export function HomepageContent() {
           Without the heritage markup.
         </h2>
         <p className="body-copy mx-auto mt-8 max-w-xl text-muted-foreground">
-          COMMODVS is accessible luxury between the heritage houses and the high street. We strip
-          away loud arm patches and bulky logos in favour of blazer-like silhouettes and technical
-          cloth. Something special, made to be kept, priced for the craft rather than the name.
+          Between the heritage houses and fast fashion there is a quieter standard. Serious
+          materials, architectural cuts, and prices set by the craft itself, not by a century of
+          mythology.
         </p>
         <p className="display mx-auto mt-10 max-w-xl text-2xl md:text-3xl">
           No patch. No bulky logo. The cut is the logo.
@@ -211,7 +212,7 @@ export function HomepageContent() {
         </div>
       </section>
 
-      {/* Layering wardrobe */}
+      {/* Ready to wear */}
       <section className="bg-paper">
         <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-16 md:py-32">
           <img
@@ -223,29 +224,30 @@ export function HomepageContent() {
             className="aspect-[4/5] w-full object-cover"
           />
           <div className="max-w-md">
-            <p className="eyebrow text-muted-foreground">The Layering Wardrobe</p>
-            <h2 className="display mt-5 text-4xl md:text-5xl">What the coat is worn over.</h2>
+            <p className="eyebrow text-muted-foreground">Ready to Wear, All Season</p>
+            <h2 className="display mt-5 text-4xl md:text-5xl">Essentials, elevated.</h2>
             <p className="body-copy mt-7 text-muted-foreground">
-              Knitwear, tailoring and shirting designed as a system under the outerwear. Smaller in
-              range, same discipline, nothing made for a single season.
+              Heavy cotton, dense knits, relaxed cuts. A t-shirt with presence, a hoodie with
+              structure, a trouser that holds its line. Basics, built to be felt in the hand. The
+              heavyweight tee is loose and thick, with a quiet COMMODVS shade at the chest.
             </p>
             <div className="mt-9 flex flex-wrap gap-x-10 gap-y-4">
-              <Cta slug="layering">Discover the Wardrobe</Cta>
-              <Cta slug="knitwear">Knitwear</Cta>
+              <Cta slug="ready-to-wear">Discover Ready to Wear</Cta>
+              <Cta slug="tshirts">The Heavyweight Tee</Cta>
             </div>
           </div>
         </div>
         <div className="mx-auto grid max-w-[1600px] gap-2 px-2 pb-2 md:grid-cols-2 md:gap-3 md:px-3 md:pb-3">
           {[
             {
-              slug: "tailoring",
-              label: "Tailoring",
+              slug: "tshirts",
+              label: "T-Shirts",
               image: tTailoring,
               alt: "Man wearing COMMODVS tailoring",
             },
             {
-              slug: "knitwear",
-              label: "Knitwear",
+              slug: "sweaters",
+              label: "Sweaters",
               image: tKnit,
               alt: "Woman wearing cream COMMODVS knitwear",
             },
@@ -273,6 +275,32 @@ export function HomepageContent() {
               </span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* Footwear */}
+      <section className="bg-ivory">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-12 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-16 md:py-32">
+          <div className="max-w-md">
+            <p className="eyebrow text-muted-foreground">Footwear</p>
+            <h2 className="display mt-5 text-4xl md:text-5xl">Finished to the same standard.</h2>
+            <p className="body-copy mt-7 text-muted-foreground">
+              Boots, sneakers, loafers and runners, made with the same weight and restraint as the
+              coats above them.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-x-10 gap-y-4">
+              <Cta slug="footwear">Discover Footwear</Cta>
+              <Cta slug="boots">Boots</Cta>
+            </div>
+          </div>
+          <img
+            src={tLeather}
+            alt="COMMODVS leather goods in espresso tones"
+            width={1024}
+            height={1280}
+            loading="lazy"
+            className="aspect-[4/5] w-full object-cover"
+          />
         </div>
       </section>
 
@@ -326,9 +354,9 @@ export function HomepageContent() {
           Accessible luxury, made special.
         </h2>
         <p className="body-copy mx-auto mt-8 max-w-xl text-muted-foreground">
-          Between the heritage houses and fast fashion there is a quieter standard: true craft,
-          technical intelligence, and prices that pay for the garment rather than the mythology.
-          That is the house we are building, from Canada, for winters that mean it.
+          One-of-a-kind pieces from $300 to $1,500. Outerwear leads, and everything under it,
+          beside it and beneath it is held to the same standard, in every season. True luxury
+          craft, without the heritage markup.
         </p>
         <Link to="/house/$slug" params={{ slug: "philosophy" }} className="cta mt-10">
           Our Philosophy <span aria-hidden>&gt;</span>
@@ -353,7 +381,7 @@ export function HomepageContent() {
             },
             {
               title: "Client Service",
-              copy: "Questions on fit, layering or Imperial pieces. The house replies personally while the preview is open.",
+              copy: "Questions on fit, sizing or Imperial pieces. The house replies personally while the preview is open.",
               slug: "contact",
               cta: "Contact the House",
             },

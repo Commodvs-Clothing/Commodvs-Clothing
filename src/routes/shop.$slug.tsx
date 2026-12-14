@@ -17,7 +17,7 @@ export const Route = createFileRoute("/shop/$slug")({
       {
         name: "description",
         content: loaderData
-          ? `${loaderData.title} at COMMODVS. Architectural outerwear and the layering wardrobe, without the heritage markup.`
+          ? `${loaderData.title} at COMMODVS. Outerwear led, every piece built with weight, without the heritage markup.`
           : "Shop COMMODVS.",
       },
       {

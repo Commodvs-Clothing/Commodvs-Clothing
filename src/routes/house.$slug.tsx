@@ -14,7 +14,7 @@ const pages: Record<string, HousePage> = {
     title: "Our Philosophy",
     eyebrow: "The House of COMMODVS",
     intro:
-      "True luxury craft without the heritage markup. Accessible luxury, made special, from a Canadian house that designs for real winter.",
+      "True luxury craft, without the heritage markup. Accessible luxury, made special. Outerwear leads, and every piece is built with weight, in every season.",
     sections: [
       {
         heading: "The cut is the logo",
@@ -27,14 +27,21 @@ const pages: Record<string, HousePage> = {
         heading: "Technical, stated plainly",
         body: [
           "Hyper-technical standards belong in elevated fashion cuts. Windproof membranes, sub-zero temperature ratings and breathable vents for heated subway commutes are designed into tailored outerwear, then stated plainly so the choice is informed.",
-          "Canadian winter is two climates in one journey. Our outerwear is built for both: sealed against the street, ventilated for the carriage.",
+          "Canadian winter is two climates in one journey. Our outerwear is built for both: sealed against the street, ventilated for the carriage. The coats carry the temperature story; the rest of the house carries the same weight.",
         ],
       },
       {
         heading: "Accessible, not fast",
         body: [
-          "The main line sits between the heritage houses and the high street, from $300 to $1,500. That is a deliberate position: prices that pay for craft, cloth and construction rather than mythology, and pieces made to be kept rather than replaced each season.",
-          "We do not pursue fast fashion. Ranges stay small, silhouettes stay architectural, and the layering wardrobe is designed as a system under the coats.",
+          "Between the heritage houses and fast fashion there is a quieter standard. Serious materials, architectural cuts, and prices set by the craft itself, not by a century of mythology. The main line sits from $300 to $1,500, a deliberate position.",
+          "We do not pursue fast fashion. Ranges stay small, silhouettes stay architectural, and pieces are made to be kept rather than replaced each season.",
+        ],
+      },
+      {
+        heading: "Built with weight",
+        body: [
+          "Essentials, elevated. Heavy cotton, dense knits, relaxed cuts: a t-shirt with presence, loose and heavyweight with a quiet COMMODVS shade at the chest, a hoodie with structure, a trouser that holds its line. Basics, built to be felt in the hand.",
+          "Footwear is finished to the same standard. Boots, sneakers, loafers and runners, made with the same weight and restraint as the coats above them, in every season.",
         ],
       },
       {
@@ -49,19 +56,19 @@ const pages: Record<string, HousePage> = {
     title: "Our Story",
     eyebrow: "The House of COMMODVS",
     intro:
-      "COMMODVS was created to occupy the ground nobody owned: technical outerwear with the silhouette of tailoring, at prices without the heritage markup.",
+      "COMMODVS was created to occupy the ground nobody owned: outerwear with the silhouette of tailoring, essentials built with weight, at prices without the heritage markup.",
     sections: [
       {
         heading: "Why the house exists",
         body: [
           "On one side, heritage luxury charges for a century of mythology and marks the garment with a patch so the room knows. On the other, fast fashion copies the shape and abandons the standard. Between them, there was no house making a serious, temperature-rated coat cut like a blazer, priced for the craft itself.",
-          "COMMODVS, the House of COMMODVS, was founded to be that house. Outerwear leads because that is where the idea is sharpest. The layering wardrobe follows, designed as what the coat is worn over.",
+          "COMMODVS, the House of COMMODVS, was founded to be that house. Outerwear leads because that is where the idea is sharpest. Ready to wear and footwear follow, held to the same standard in every season.",
         ],
       },
       {
-        heading: "From Canada, for winter",
+        heading: "From Canada, for every season",
         body: [
-          "The house designs from Canada, where winter is not a mood but a condition: sub-zero streets, heated transit, evening plans that still require arriving composed. Every signature silhouette answers that journey.",
+          "The house designs from Canada, where winter is not a mood but a condition: sub-zero streets, heated transit, evening plans that still require arriving composed. The signature coats answer that journey, and the rest of the wardrobe is built with the same weight for the seasons around it.",
         ],
       },
       {
@@ -76,7 +83,7 @@ const pages: Record<string, HousePage> = {
     title: "Client Service",
     eyebrow: "The House of COMMODVS",
     intro:
-      "Questions on fit, layering, temperature ratings or Imperial pieces. While the preview is open, the house replies personally.",
+      "Questions on fit, sizing, temperature ratings or Imperial pieces. While the preview is open, the house replies personally.",
     sections: [
       {
         heading: "Before you write",
@@ -144,7 +151,7 @@ const pages: Record<string, HousePage> = {
       {
         heading: "What is COMMODVS?",
         body: [
-          "The House of COMMODVS is an accessible luxury house built around architectural, temperature-rated outerwear. The main line sits from $300 to $1,500, between the heritage houses and the high street, without fast fashion and without the heritage markup.",
+          "The House of COMMODVS is an accessible luxury house, outerwear led, with every piece built with weight in every season. The main line sits from $300 to $1,500, between the heritage houses and fast fashion, without the heritage markup. True luxury craft, without the heritage markup.",
         ],
       },
       {
@@ -257,7 +264,7 @@ export const Route = createFileRoute("/house/$slug")({
       { property: "og:title", content: `${loaderData?.title ?? "The House"} | COMMODVS` },
       {
         property: "og:description",
-        content: "Accessible luxury outerwear, tailored for sub-zero. The cut is the logo.",
+        content: "Outerwear led, every piece built with weight. True luxury craft, without the heritage markup.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

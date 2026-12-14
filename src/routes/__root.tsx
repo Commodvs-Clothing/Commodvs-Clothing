@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "The House of COMMODVS. Architectural, temperature-rated outerwear without the heritage markup. No patch, no bulky logo. The cut is the logo.",
+          "The House of COMMODVS. Outerwear led, every piece built with weight. True luxury craft, without the heritage markup. No patch, no bulky logo. The cut is the logo.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "COMMODVS" },

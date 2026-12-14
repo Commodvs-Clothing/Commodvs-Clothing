@@ -8,7 +8,7 @@ const shop: [string, string][] = [
   ["Signature Outerwear", "outerwear"],
   ["Ready to Wear", "ready-to-wear"],
   ["Footwear", "footwear"],
-  ["The Layering Wardrobe", "layering"],
+  ["Essentials", "layering"],
   ["COMMODVS Imperial", "imperial"],
 ];
 const house: [string, string][] = [
