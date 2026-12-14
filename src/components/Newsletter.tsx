@@ -14,8 +14,8 @@ export function Newsletter() {
   };
   return (
     <div>
-      <h3 className="text-base font-normal">Letters from the House</h3>
-      <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/70">
+      <h3 className="text-[0.9375rem] font-medium">Letters from the House</h3>
+      <p className="mt-3 max-w-sm text-[0.8125rem] leading-relaxed text-paper/70">
         New silhouettes, Imperial releases and the thinking behind the cut. Occasionally, never
         loudly.
       </p>
@@ -34,7 +34,7 @@ export function Newsletter() {
           placeholder="Email address"
           aria-invalid={state === "error"}
           aria-describedby="nl-msg"
-          className="min-h-12 flex-1 border-b border-paper/50 bg-transparent px-1 text-sm text-paper outline-none placeholder:text-paper/50 focus:border-paper"
+          className="min-h-12 flex-1 border-b border-paper/50 bg-transparent px-1 text-[0.8125rem] text-paper outline-none placeholder:text-paper/50 focus:border-paper"
         />
         <button
           type="submit"

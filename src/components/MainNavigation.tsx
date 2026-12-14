@@ -105,20 +105,20 @@ export function MainNavigation({
           onMouseEnter={cancelClose}
           onMouseLeave={scheduleClose}
         >
-          <div className="mega-layout mx-auto max-w-[1600px] px-10 py-12 xl:px-16">
+          <div className="mega-layout mx-auto max-w-[1600px] px-10 py-10 xl:px-16">
             <div className="mega-groups">
               {menu.groups.map((group) => (
                 <div key={group.title}>
-                  <h2 className="mb-5 text-[0.9375rem] font-normal text-muted-foreground">
+                  <h2 className="mb-4 text-sm font-semibold tracking-[0.01em] text-ink">
                     {group.title}
                   </h2>
-                  <ul className="space-y-3">
+                  <ul className="space-y-2.5">
                     {group.links.map((link) => (
                       <li key={`${link.slug}-${link.label}`}>
                         <MenuDestination
                           link={link}
                           onClick={() => onOpenChange(null)}
-                          className="block text-[0.9375rem] leading-snug underline-offset-4 hover:underline"
+                          className="block text-sm leading-snug text-ink/80 underline-offset-4 hover:text-ink hover:underline"
                         />
                       </li>
                     ))}
@@ -139,7 +139,7 @@ export function MainNavigation({
                 height={1024}
                 className="aspect-[3/4] w-full object-cover"
               />
-              <p className="mt-4 text-[0.9375rem] underline-offset-4 group-hover:underline">
+              <p className="mt-3.5 text-sm font-medium underline-offset-4 group-hover:underline">
                 {menu.caption} <span aria-hidden>&gt;</span>
               </p>
             </Link>

@@ -31,8 +31,8 @@ const legal: [string, string][] = [
 function Col({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="mb-5 text-base font-normal">{title}</h3>
-      <ul className="space-y-3 text-sm text-paper/70">{children}</ul>
+      <h3 className="mb-4 text-[0.9375rem] font-medium">{title}</h3>
+      <ul className="space-y-2.5 text-[0.8125rem] text-paper/70">{children}</ul>
     </div>
   );
 }
@@ -86,7 +86,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-5 border-t border-paper/15 pt-8 text-sm text-paper/70 md:flex-row md:items-center md:justify-between">
+        <div className="mt-20 flex flex-col gap-5 border-t border-paper/15 pt-8 text-[0.8125rem] text-paper/70 md:flex-row md:items-center md:justify-between">
           <p>Canada | English | CAD</p>
           <ul className="flex flex-wrap gap-x-7 gap-y-3">
             {legal.map(([label, slug]) => (

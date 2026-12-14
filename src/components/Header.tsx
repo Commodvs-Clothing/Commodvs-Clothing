@@ -147,7 +147,7 @@ export function Header() {
                           </Link>
                           {menu.groups.map((group) => (
                             <div key={group.title} className="mb-8">
-                              <h2 className="mb-4 text-[0.9375rem] font-normal text-muted-foreground">
+                              <h2 className="mb-3 text-sm font-semibold tracking-[0.01em] text-ink">
                                 {group.title}
                               </h2>
                               <ul>
@@ -156,7 +156,7 @@ export function Header() {
                                     <MenuDestination
                                       link={link}
                                       onClick={close}
-                                      className="block py-2.5 text-base"
+                                      className="block py-2 text-[0.9375rem] text-ink/80"
                                     />
                                   </li>
                                 ))}
