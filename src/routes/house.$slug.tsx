@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { collections } from "@/data/catalog";
+import { BrandingPage } from "@/components/Branding";
 
 interface HousePage {
   title: string;
@@ -248,9 +249,14 @@ const pages: Record<string, HousePage> = {
 export const Route = createFileRoute("/house/$slug")({
   loader: ({ params }) => {
     const page = pages[params.slug];
-    if (!page && params.slug !== "journal") throw notFound();
+    if (!page && params.slug !== "journal" && params.slug !== "branding") throw notFound();
     return {
-      title: params.slug === "journal" ? "Editorial and Campaigns" : page!.title,
+      title:
+        params.slug === "journal"
+          ? "Editorial and Campaigns"
+          : params.slug === "branding"
+            ? "Branding"
+            : page!.title,
       slug: params.slug,
     };
   },
@@ -275,6 +281,7 @@ export const Route = createFileRoute("/house/$slug")({
 
 function Page() {
   const { title, slug } = Route.useLoaderData();
+  if (slug === "branding") return <BrandingPage />;
   if (slug === "journal") {
     return (
       <section className="mx-auto max-w-[1600px] px-6 py-16 md:px-16 md:py-24">

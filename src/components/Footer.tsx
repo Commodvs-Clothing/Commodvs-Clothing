@@ -16,6 +16,7 @@ const house: [string, string][] = [
   ["Our Story", "our-story"],
   ["Our Philosophy", "philosophy"],
   ["Editorial and Campaigns", "journal"],
+  ["Branding", "branding"],
 ];
 const care: [string, string][] = [
   ["Client Service", "contact"],
