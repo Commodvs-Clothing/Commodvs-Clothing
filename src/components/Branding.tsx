@@ -155,8 +155,9 @@ const shortForms = [
   },
   {
     name: "Option B. CDMS stacked",
-    note: "Reads at favicon and avatar size, the current site favicon until the CMDS verdict.",
+    note: "Reads at favicon and avatar size. The site favicon now uses this stacked design rearranged to CMDS, CM over DS.",
     file: "cdms-stacked",
+    recommended: false,
     mark: (
       <span className="flex h-44 w-44 flex-col items-center justify-center border border-current">
         <span className="font-logo text-5xl font-semibold leading-[1.05] tracking-[0.12em] pl-[0.12em]">
@@ -227,8 +228,8 @@ export function BrandingPage() {
       <p className="body-copy mt-4 max-w-2xl text-muted-foreground">
         Four directions built as marks, not typed letters. The recommendation is the pairing:
         Option E, the interlock, as the primary short form, with Option F, the V mark, as the
-        ultra-short form for favicon and hardware. The favicon stays as it is until the house
-        gives its verdict.
+        ultra-short form for favicon and hardware. The site favicon is the stacked design in
+        CMDS, CM over DS, until the house gives its verdict on the mark.
       </p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {cmdsForms.map((option) => (
@@ -254,7 +255,7 @@ export function BrandingPage() {
       <h2 className="display mt-20 text-3xl">Earlier options: CDMS</h2>
       <p className="body-copy mt-4 max-w-2xl text-muted-foreground">
         The first four options, kept for comparison and removed once the CMDS mark is settled.
-        Option B, the stacked mark, is the current site favicon in the meantime.
+        Option B, the stacked design, is the site favicon, rearranged to CMDS: CM over DS.
       </p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {shortForms.map((option) => (
