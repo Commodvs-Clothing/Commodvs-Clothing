@@ -11,7 +11,10 @@
   was imported from a Lovable project on 2026-12-09; Lovable syncs
   to a separate private repository, so pushes here do not sync back to
   Lovable and Lovable edits do not land here automatically.
-- Brand: accessible luxury $300 to $1,500, outerwear-led, between Moncler and
+- Brand: accessible luxury $300 to $1,500, outerwear-leaning (user
+  2026-12-13: layers looking cool and feeling warm; ready to wear applies
+  the same approach, thick/chilly tops, sweaters, hoodies, trousers, plus
+  footwear for now), between Moncler and
   Zara, not fast fashion. "True luxury craft without the heritage markup."
   No loud arm patches or bulky logos; architectural blazer-like silhouettes
   over suit or evening wear; hyper-technical specs stated plainly.

@@ -48,11 +48,11 @@ export function Header() {
       }`}
     >
       <div className="relative mx-auto grid h-[72px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 md:px-10">
-        <div className="flex items-center gap-2">
+        <div className="flex h-full items-center gap-2">
           <Button
             variant="house"
             size="icon"
-            className="lg:hidden"
+            className="xl:hidden"
             aria-label="Open menu"
             title="Open menu"
             onClick={() => setMobileOpen(true)}
@@ -187,6 +187,14 @@ export function Header() {
               );
             })}
             <div className="mt-8 flex flex-col gap-4">
+              <Link
+                to="/shop/$slug"
+                params={{ slug: "new-in" }}
+                onClick={close}
+                className="text-base"
+              >
+                New In
+              </Link>
               <Link
                 to="/house/$slug"
                 params={{ slug: "philosophy" }}

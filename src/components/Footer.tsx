@@ -6,6 +6,8 @@ const shop: [string, string][] = [
   ["Women", "women"],
   ["Men", "men"],
   ["Signature Outerwear", "outerwear"],
+  ["Ready to Wear", "ready-to-wear"],
+  ["Footwear", "footwear"],
   ["The Layering Wardrobe", "layering"],
   ["COMMODVS Imperial", "imperial"],
 ];

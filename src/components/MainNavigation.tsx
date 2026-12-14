@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { megaMenus, navItems, type MenuLink } from "@/data/navigation";
 
 export function MenuDestination({
@@ -22,6 +22,15 @@ export function MenuDestination({
   );
 }
 
+/**
+ * Desktop mega menu. Hover fix: the nav, list, items and links all stretch
+ * the full 72px header height, so there is no dead strip between a nav
+ * label and the panel below it (the panel sits flush at top-full of the
+ * header bar). A short close delay adds hover intent, so a slightly
+ * diagonal mouse path toward the panel does not dismiss it. Keyboard:
+ * focus opens, Escape closes, focus leaving the nav closes. Clicking a
+ * label navigates to that collection as before.
+ */
 export function MainNavigation({
   open,
   onOpenChange,
@@ -30,15 +39,35 @@ export function MainNavigation({
   onOpenChange: (slug: string | null) => void;
 }) {
   const path = useLocation({ select: (location) => location.pathname });
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => onOpenChange(null), 300);
+  };
+  const openMenu = (slug: string) => {
+    cancelClose();
+    onOpenChange(megaMenus[slug] ? slug : null);
+  };
+
   useEffect(() => {
     onOpenChange(null);
   }, [path, onOpenChange]);
+  useEffect(() => cancelClose, []);
+
   const menu = open ? megaMenus[open] : undefined;
   return (
     <nav
       aria-label="Primary"
-      className="hidden lg:block"
-      onMouseLeave={() => onOpenChange(null)}
+      className="hidden h-full xl:block"
+      onMouseEnter={cancelClose}
+      onMouseLeave={scheduleClose}
       onKeyDown={(e) => {
         if (e.key === "Escape") onOpenChange(null);
       }}
@@ -46,18 +75,20 @@ export function MainNavigation({
         if (!e.currentTarget.contains(e.relatedTarget)) onOpenChange(null);
       }}
     >
-      <ul className="flex items-center gap-8">
+      <ul className="flex h-full items-stretch gap-6 2xl:gap-8">
         {navItems.map((item) => (
           <li
             key={item.slug}
-            onMouseEnter={() => onOpenChange(megaMenus[item.slug] ? item.slug : null)}
-            onFocus={() => onOpenChange(megaMenus[item.slug] ? item.slug : null)}
+            className="flex"
+            onMouseEnter={() => openMenu(item.slug)}
+            onFocus={() => openMenu(item.slug)}
           >
             <Link
               to="/shop/$slug"
               params={{ slug: item.slug }}
               onClick={() => onOpenChange(null)}
-              className="nav-link whitespace-nowrap py-2 underline-offset-8 hover:underline"
+              className="nav-link flex items-center whitespace-nowrap px-0.5 underline-offset-8 hover:underline"
+              aria-haspopup={megaMenus[item.slug] ? true : undefined}
               aria-expanded={megaMenus[item.slug] ? open === item.slug : undefined}
               aria-controls={megaMenus[item.slug] ? `mega-${item.slug}` : undefined}
               activeProps={{ className: "underline" }}
@@ -71,6 +102,8 @@ export function MainNavigation({
         <div
           id={`mega-${open}`}
           className="mega-enter absolute inset-x-0 top-full border-t border-border bg-ivory text-ink shadow-[0_24px_40px_rgba(17,17,17,0.06)]"
+          onMouseEnter={cancelClose}
+          onMouseLeave={scheduleClose}
         >
           <div className="mega-layout mx-auto max-w-[1600px] px-10 py-12 xl:px-16">
             <div className="mega-groups">
@@ -93,7 +126,12 @@ export function MainNavigation({
                 </div>
               ))}
             </div>
-            <div className="mega-image">
+            <Link
+              to="/shop/$slug"
+              params={{ slug: menu.featuredSlug }}
+              onClick={() => onOpenChange(null)}
+              className="mega-image group block"
+            >
               <img
                 src={menu.image}
                 alt={menu.alt}
@@ -101,8 +139,10 @@ export function MainNavigation({
                 height={1024}
                 className="aspect-[3/4] w-full object-cover"
               />
-              <p className="mt-4 text-[0.9375rem]">{menu.caption}</p>
-            </div>
+              <p className="mt-4 text-[0.9375rem] underline-offset-4 group-hover:underline">
+                {menu.caption} <span aria-hidden>&gt;</span>
+              </p>
+            </Link>
           </div>
         </div>
       )}
