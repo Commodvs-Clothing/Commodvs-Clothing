@@ -43,6 +43,12 @@ jobs:
             mkdir -p "snapshot/$route"
             cp snapshot/_shell.html "snapshot/$route/index.html"
           done
+          # Product deep links, derived from the catalog so new products
+          # get a shell automatically.
+          for id in $(grep -o 'id: "[a-z-]*"' src/data/catalog.ts | sed 's/id: "//;s/"//' | grep -E '^(cl|im)-'); do
+            mkdir -p "snapshot/product/$id"
+            cp snapshot/_shell.html "snapshot/product/$id/index.html"
+          done
           touch snapshot/.nojekyll
           rm -f snapshot/_headers
       # Publish to the gh-pages branch WITHOUT deleting anything. GitHub
