@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { collections } from "@/data/catalog";
+import { useEffect, useRef } from "react";
+import { catalog, collections, formatCAD } from "@/data/catalog";
 import editorial from "@/assets/editorial-house.jpg";
 import heroImperial from "@/assets/hero-imperial.jpg";
-import season from "@/assets/season.jpg";
+import heroVideo from "@/assets/hero.mp4";
+import heroPoster from "@/assets/hero-poster.jpg";
 import tCashmere from "@/assets/t-cashmere.jpg";
 import tKnit from "@/assets/t-knit.jpg";
 import tOuterwear from "@/assets/t-outerwear.jpg";
@@ -10,8 +12,9 @@ import tTailoring from "@/assets/t-tailoring.jpg";
 import tLeather from "@/assets/t-leather.jpg";
 
 /**
- * The COMMODVS homepage sections. No inventory, no prices: editorial
- * tiles and philosophy only, in an editorial rhythm.
+ * The COMMODVS homepage sections. Editorial tiles and philosophy, plus
+ * the rolling product rail under True Luxury Craft (the one place prices
+ * show on the homepage).
  */
 function Cta({
   slug,
@@ -29,33 +32,115 @@ function Cta({
   );
 }
 
+function HeroVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      video.removeAttribute("autoplay");
+    } else {
+      video.play().catch(() => undefined);
+    }
+  }, []);
+  return (
+    <video
+      ref={ref}
+      className="absolute inset-0 h-full w-full object-cover"
+      src={heroVideo}
+      poster={heroPoster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-hidden
+      tabIndex={-1}
+    />
+  );
+}
+
+const rollingIds = [
+  "cl-column-coat",
+  "cl-atelier-overcoat",
+  "cl-heavyweight-tee",
+  "cl-chunky-crew-sweater",
+  "cl-belted-storm-coat",
+  "cl-heavyweight-hoodie",
+  "cl-tailored-shell",
+  "cl-winter-boot",
+  "cl-court-sneaker",
+  "cl-knit-dress",
+];
+
+/**
+ * Slowly rolling product rail under the manifesto. Infinite loop, pauses
+ * on hover or keyboard focus, static scrollable row under reduced motion.
+ * Prices show here by design; the rest of the homepage stays price-free.
+ */
+function RollingProducts() {
+  const items = rollingIds
+    .map((id) => catalog.house.find((p) => p.id === id))
+    .filter((p) => p !== undefined);
+  return (
+    <div className="product-marquee mt-16 overflow-hidden" aria-label="Selected pieces">
+      <div className="product-marquee-track flex w-max">
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0">
+            {items.map((product) => (
+              <li key={`${copy}-${product.id}`} className="w-[240px] shrink-0 px-3 md:w-[300px]">
+                <Link
+                  to="/product/$id"
+                  params={{ id: product.id }}
+                  tabIndex={copy === 1 ? -1 : undefined}
+                  className="group block text-left"
+                >
+                  <span className="block overflow-hidden bg-stone">
+                    <img
+                      src={product.images[0]}
+                      alt={copy === 1 ? "" : product.imageAlt}
+                      width={768}
+                      height={1024}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                    />
+                  </span>
+                  <span className="mt-4 block text-[0.9375rem] font-normal">{product.name}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    {formatCAD(product.price)} CAD
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function HomepageContent() {
   return (
     <>
       {/* Hero */}
       <section
-        className="relative h-[88svh] min-h-[560px] w-full overflow-hidden bg-stone"
+        className="relative h-[92svh] min-h-[600px] w-full overflow-hidden bg-ink"
         aria-label="COMMODVS signature outerwear campaign"
       >
-        <img
-          src={season}
-          alt="Woman and man wearing long COMMODVS coats by the winter sea"
-          width={1920}
-          height={912}
-          fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[62%_center]"
-        />
+        <HeroVideo />
+        <div className="absolute inset-0 bg-ink/25" />
         <div className="hero-scrim-bottom absolute inset-0" />
-        <div className="relative flex h-full flex-col justify-end px-6 pb-14 text-paper md:px-[9vw] md:pb-20">
+        <div className="relative flex h-full flex-col items-center justify-center px-6 pt-[72px] text-center text-paper">
           <p className="eyebrow">The House of COMMODVS</p>
           <h1 className="display mt-4 max-w-3xl text-5xl md:text-6xl xl:text-7xl">
             Tailored for sub-zero.
           </h1>
-          <p className="body-copy mt-5 max-w-md text-paper/90">
+          <p className="body-copy mx-auto mt-5 max-w-md text-paper/90">
             Architectural silhouettes, technical warmth, no patch and no bulky logo. The cut is
             the logo.
           </p>
-          <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:gap-x-10">
             <Cta slug="women-outerwear">Shop Women</Cta>
             <Cta slug="men-outerwear">Shop Men</Cta>
           </div>
@@ -63,19 +148,14 @@ export function HomepageContent() {
       </section>
 
       {/* Manifesto */}
-      <section className="bg-ivory px-6 py-24 text-center md:py-36">
-        <p className="eyebrow text-muted-foreground">True Luxury Craft</p>
-        <h2 className="display mx-auto mt-6 max-w-3xl text-4xl md:text-6xl">
-          Without the heritage markup.
-        </h2>
-        <p className="body-copy mx-auto mt-8 max-w-xl text-muted-foreground">
-          Between the heritage houses and fast fashion there is a quieter standard. Serious
-          materials, architectural cuts, and prices set by the craft itself, not by a century of
-          mythology.
-        </p>
-        <p className="display mx-auto mt-10 max-w-xl text-2xl md:text-3xl">
-          No patch. No bulky logo. The cut is the logo.
-        </p>
+      <section className="bg-ivory py-24 text-center md:py-32">
+        <div className="px-6">
+          <p className="eyebrow text-muted-foreground">True Luxury Craft</p>
+          <h2 className="display mx-auto mt-6 max-w-3xl text-4xl md:text-6xl">
+            Without the heritage markup.
+          </h2>
+        </div>
+        <RollingProducts />
       </section>
 
       {/* Split tiles */}

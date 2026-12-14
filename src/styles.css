@@ -261,10 +261,46 @@
 .house-header {
   transition:
     transform 350ms ease,
-    box-shadow 350ms ease;
+    box-shadow 350ms ease,
+    background-color 500ms ease,
+    color 500ms ease;
+}
+@keyframes product-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.product-marquee-track {
+  animation: product-marquee 70s linear infinite;
+}
+.product-marquee:hover .product-marquee-track,
+.product-marquee:focus-within .product-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-marquee {
+    overflow-x: auto;
+  }
+  .product-marquee-track {
+    animation: none;
+  }
 }
 .house-header-hidden {
   transform: translateY(-100%);
+}
+/* Off-home guard: solid white header with black type, even when a deep
+   link hydrates from the prerendered home shell. */
+html.route-not-home .house-header {
+  background-color: var(--paper) !important;
+  color: var(--ink) !important;
+  margin-bottom: 0 !important;
+  box-shadow: 0 1px 0 var(--border);
+}
+html.route-not-home .house-header .house-logo {
+  color: var(--ink) !important;
 }
 .mega-layout {
   display: grid;

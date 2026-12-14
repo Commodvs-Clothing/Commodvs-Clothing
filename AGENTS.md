@@ -28,7 +28,9 @@
   Poppins (user verdict 2026-12-13 after sample rounds: Quicksand led,
   then Fredoka, then Poppins won; the sample page was deleted). Display
   headlines weight 300, body copy 15px.
-- No inventory or product grid on the homepage, and no prices there.
+- No inventory or product grid on the homepage, and no prices there,
+  except the slowly rolling product rail under True Luxury Craft
+  (user 2026-12-14), which shows main-line pieces with prices.
 - Keep category menu definitions in src/data/navigation.ts and derive scoped
   catalog destinations from them so desktop and mobile links stay consistent.
   Every navigation destination must have real products. Taxonomy (2026-12-13):
@@ -39,8 +41,11 @@
   for cart compatibility, and keep legacy Classic bookmarks working as the
   main collection. Imperial appears only through Imperial destinations;
   gender and category pages show the main line.
-- Header is solid white with navigation left and the wordmark centred. It is
-  not transparent over the hero.
+- Header: navigation left, wordmark centred. On the homepage it sits
+  transparent over the looping hero video with white type, turning solid
+  white with black type once scrolled past the hero or when a dropdown is
+  open (user 2026-12-14). Other pages keep the solid white bar. The black
+  announcement stripe stays above it.
 - Keep shopping context identity in a dependency-light module separate from
   catalog-dependent provider logic so preview hot updates cannot disconnect
   existing consumers.

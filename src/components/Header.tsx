@@ -9,8 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 /**
- * Solid white header: navigation left, wordmark centred, client service and
- * thin icons right. Hides on scroll down, returns on scroll up.
+ * Navigation left, wordmark centred, client service and thin icons right.
+ * On the homepage the header sits transparent over the hero video with
+ * white type; once the visitor scrolls past the hero (or opens a
+ * dropdown) it becomes the solid white bar with black type. Every other
+ * page keeps the white bar. Hides on scroll down past the hero, returns
+ * on scroll up.
  */
 export function Header() {
   const { count, setCartOpen, setSearchOpen } = useStore();
@@ -19,7 +23,32 @@ export function Header() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const lastY = useRef(0);
+  // Derive home from the real URL, not only the router: deep links hydrate
+  // from the prerendered home shell, where router pathname can lag.
+  const [urlPath, setUrlPath] = useState(() =>
+    typeof window !== "undefined" ? window.location.pathname : path,
+  );
+  useEffect(() => {
+    const sync = () =>
+      setUrlPath((prev) => (prev === window.location.pathname ? prev : window.location.pathname));
+    sync();
+    window.addEventListener("popstate", sync);
+    document.addEventListener("click", sync, true);
+    // Shell hydration can rewrite the URL after mount without a router
+    // pathname change, so keep checking cheaply.
+    const timer = window.setInterval(sync, 400);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      document.removeEventListener("click", sync, true);
+      window.clearInterval(timer);
+    };
+  }, [path]);
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const routePath = base && urlPath.startsWith(base) ? urlPath.slice(base.length) || "/" : urlPath;
+  const isHome = routePath === "/";
+  const overlay = isHome && !pastHero && !menuOpen && !mobileOpen;
 
   const onMenuChange = useCallback((slug: string | null) => setMenuOpen(slug), []);
   const close = useCallback(() => setMobileOpen(false), []);
@@ -28,24 +57,33 @@ export function Header() {
     setMobileOpen(false);
     setExpanded(null);
     setHidden(false);
+    setPastHero(false);
   }, [path]);
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setHidden(y > 160 && y > lastY.current + 4 && !menuOpen && !mobileOpen);
-      if (y < lastY.current - 4 || y <= 160) setHidden(false);
+      const heroEnd = isHome ? window.innerHeight * 0.72 : 160;
+      setPastHero(y > heroEnd);
+      setHidden(y > heroEnd + 80 && y > lastY.current + 4 && !menuOpen && !mobileOpen);
+      if (y < lastY.current - 4 || y <= heroEnd + 80) setHidden(false);
       lastY.current = y;
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [menuOpen, mobileOpen]);
+  }, [menuOpen, mobileOpen, isHome]);
 
   return (
     <header
-      className={`house-header sticky top-0 z-40 bg-paper text-ink shadow-[0_1px_0_var(--border)] ${
-        hidden ? "house-header-hidden" : ""
-      }`}
+      data-header-overlay={overlay || undefined}
+      className={`house-header sticky top-0 z-40 transition-colors duration-500 ${
+        isHome ? "-mb-[72px]" : ""
+      } ${
+        overlay
+          ? "bg-transparent text-paper shadow-none"
+          : "bg-paper text-ink shadow-[0_1px_0_var(--border)]"
+      } ${hidden ? "house-header-hidden" : ""}`}
     >
       <div className="relative mx-auto grid h-[72px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 md:px-10">
         <div className="flex h-full items-center gap-2">
@@ -62,7 +100,7 @@ export function Header() {
           <MainNavigation open={menuOpen} onOpenChange={onMenuChange} />
         </div>
         <Link to="/" className="justify-self-center" aria-label="COMMODVS home">
-          <Logo />
+          <Logo inverted={overlay} />
         </Link>
         <div className="flex items-center justify-end gap-1 md:gap-3">
           <Link
@@ -96,7 +134,11 @@ export function Header() {
           >
             <ShoppingBag strokeWidth={1.25} />
             {count > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[0.625rem] text-paper">
+              <span
+                className={`absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[0.625rem] ${
+                  overlay ? "bg-paper text-ink" : "bg-ink text-paper"
+                }`}
+              >
                 {count}
               </span>
             )}

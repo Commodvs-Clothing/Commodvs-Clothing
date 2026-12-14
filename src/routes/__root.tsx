@@ -124,6 +124,15 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Deep-link shells are copies of the prerendered home shell, so
+            mark the real route before paint: the transparent hero header
+            must only ever apply on the homepage. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){var b="/Commodvs-Clothing";function s(){var p=location.pathname;var home=p==="/"||p===b||p===b+"/";document.documentElement.classList.toggle("route-home",home);document.documentElement.classList.toggle("route-not-home",!home);}s();setInterval(s,300);addEventListener("popstate",s);document.addEventListener("click",function(){setTimeout(s,60)},true);})();',
+          }}
+        />
       </head>
       <body>
         {children}
