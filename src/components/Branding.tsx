@@ -1,16 +1,20 @@
 const base = import.meta.env.BASE_URL;
 
 function Download({ file, dark = false }: { file: string; dark?: boolean }) {
+  const pngFile = file.replace(/\.svg$/, ".png");
+  const linkClass = `font-medium underline-offset-4 hover:underline ${
+    dark ? "text-paper/80 hover:text-paper" : "text-ink/70 hover:text-ink"
+  }`;
   return (
-    <a
-      href={`${base}branding/${file}`}
-      download={file}
-      className={`text-[0.8125rem] font-medium underline-offset-4 hover:underline ${
-        dark ? "text-paper/80 hover:text-paper" : "text-ink/70 hover:text-ink"
-      }`}
-    >
-      Download SVG
-    </a>
+    <span className="flex shrink-0 items-center gap-2 text-[0.8125rem]">
+      <span>Download</span>
+      <a href={`${base}branding/${file}`} download={file} className={linkClass}>
+        SVG
+      </a>
+      <a href={`${base}branding/${pngFile}`} download={pngFile} className={linkClass}>
+        PNG
+      </a>
+    </span>
   );
 }
 
