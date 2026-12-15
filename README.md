@@ -10,7 +10,6 @@ ultra-luxury branch above it: extra creative, very expensive, and a different
 experience by design.
 
 Live preview: https://commodvs-clothing.github.io/Commodvs-Clothing/
-Pre-rebuild archive: https://commodvs-clothing.github.io/Commodvs-Clothing/pre-rebuild
 
 ## Status
 

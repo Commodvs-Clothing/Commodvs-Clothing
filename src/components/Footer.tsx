@@ -102,14 +102,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                to="/pre-rebuild"
-                className="underline-offset-4 hover:text-paper hover:underline"
-              >
-                Pre-rebuild archive
-              </Link>
-            </li>
           </ul>
         </div>
 
