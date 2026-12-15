@@ -18,10 +18,10 @@ Preview only. Checkout, accounts and the mailing list are not connected, and
 prices and specifications in the catalogue are illustrative placeholders for
 the house to confirm before launch.
 
-The original site was created with Lovable and imported into this repository
-on 2026-12-09. This repository is the working repo and deploys to GitHub
-Pages on every push to `main`. Lovable itself syncs to a separate private
-repository, so Lovable edits do not appear here until they are copied across.
+This repository is the working repo and the sole source of truth for the
+site. It deploys to GitHub Pages on every push to `main`. The build is
+standalone: Vite plugins are wired directly in `vite.config.ts` with no
+vendor config wrapper.
 
 ## Development
 

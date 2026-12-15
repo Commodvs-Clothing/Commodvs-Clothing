@@ -8,9 +8,8 @@
   reaches an edge before its chunks causes cached asset 404s and an
   unstyled or crashed page). Do not
   switch back to actions/deploy-pages artifacts or add rsync --delete. It
-  was imported from a Lovable project on 2026-12-09; Lovable syncs
-  to a separate private repository, so pushes here do not sync back to
-  Lovable and Lovable edits do not land here automatically.
+  This repository is the sole source of truth for the site; there is
+  no external editor sync.
 - Brand: accessible luxury $300 to $1,500, outerwear-leading, all season and all weather, not cold-only (user
   2026-12-13: very similar to Moncler, more accessible; thick and quality
   is the through-line across ready to wear, e.g. loose heavyweight tees

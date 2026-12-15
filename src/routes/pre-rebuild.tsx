@@ -10,7 +10,7 @@ import tPolo from "@/assets/t-polo.jpg";
 import tTailoring from "@/assets/t-tailoring.jpg";
 
 /**
- * Archive of the homepage as Lovable first created it, preserved for
+ * Archive of the original homepage, preserved for
  * comparison after the 2026-12-13 design reset. Old sections, copy and
  * order are kept; it inherits the new header, footer and type system.
  * The rollback tag is pre-rebuild-2026-12-13.

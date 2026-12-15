@@ -106,6 +106,10 @@ jobs:
           # Renamed branding downloads: old CDMS-lettered files removed
           # so no stale lettering stays live at a direct URL.
           rm -f publish/branding/cdms-*.svg
+          # Legacy editor files removed from the repo; delete any stale
+          # copies already published so they stop serving.
+          rm -rf publish/.l*
+          rm -f publish/favicon-legacy.ico
           rsync -a snapshot/ publish/
           cd publish
           git add -A
