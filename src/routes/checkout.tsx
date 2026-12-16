@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { RENPAY_R_IDEAS, RenPayLogo } from "@/components/RenPayLogo";
+import { RenPayLogo } from "@/components/RenPayLogo";
 import { formatCAD, getProduct } from "@/data/catalog";
 import { lineKey, useStore } from "@/lib/store";
 
@@ -159,7 +159,12 @@ function Checkout() {
                       {selected ? <span className="h-2 w-2 rounded-full bg-ink" /> : null}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="text-sm font-medium">{method.title}</span>
+                      <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                        <span className="text-sm font-medium">{method.title}</span>
+                        {method.id === "renpay" ? (
+                          <RenPayLogo idea={1} className="h-6 w-auto shrink-0" />
+                        ) : null}
+                      </span>
                       <span className="mt-1 block text-sm text-muted-foreground">
                         {method.description}
                       </span>
@@ -169,20 +174,11 @@ function Checkout() {
                           <span className="mt-2 block text-xs text-muted-foreground">
                             By Renda. No card details to enter.
                           </span>
-                          <span className="mt-3 block border-t border-dashed border-border pt-3">
+                          <span className="mt-3 flex items-center gap-3 border-t border-dashed border-border pt-3">
                             <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                              R ideas
+                              Option 2
                             </span>
-                            <span className="mt-2 grid grid-cols-2 gap-x-3 gap-y-3">
-                              {RENPAY_R_IDEAS.map((idea) => (
-                                <span key={idea.id} className="flex items-center gap-2">
-                                  <span className="w-3 shrink-0 text-[11px] font-medium text-muted-foreground">
-                                    {idea.id}
-                                  </span>
-                                  <RenPayLogo idea={idea.id} className="h-6 w-auto shrink-0" />
-                                </span>
-                              ))}
-                            </span>
+                            <RenPayLogo idea={2} className="h-6 w-auto shrink-0" />
                           </span>
                         </>
                       ) : null}
