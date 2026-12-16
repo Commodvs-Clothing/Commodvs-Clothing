@@ -162,7 +162,7 @@ function Checkout() {
                       <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                         <span className="text-sm font-medium">{method.title}</span>
                         {method.id === "renpay" ? (
-                          <RenPayLogo idea={5} className="h-6 w-auto shrink-0" />
+                          <RenPayLogo className="shrink-0 text-[22px] leading-none" />
                         ) : null}
                       </span>
                       <span className="mt-1 block text-sm text-muted-foreground">
@@ -173,12 +173,6 @@ function Checkout() {
                         <>
                           <span className="mt-2 block text-xs text-muted-foreground">
                             By Renda. No card details to enter.
-                          </span>
-                          <span className="mt-3 flex items-center gap-3 border-t border-dashed border-border pt-3">
-                            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                              Option 3
-                            </span>
-                            <RenPayLogo idea={3} className="h-6 w-auto shrink-0" />
                           </span>
                         </>
                       ) : null}
