@@ -9,21 +9,52 @@ const PAYMENT_METHODS: {
   id: PaymentMethod;
   title: string;
   description: string;
-  mark: string;
 }[] = [
-  {
-    id: "renpay",
-    title: "Pay with RenPay",
-    description: "Pay from your Renda balance, or scan the QR code in RenPay to approve.",
-    mark: "RenPay",
-  },
   {
     id: "card",
     title: "Pay by card",
     description: "Debit or credit card.",
-    mark: "Card",
+  },
+  {
+    id: "renpay",
+    title: "Pay with RenPay",
+    description: "Pay from your Renda balance, or scan the QR code in RenPay to approve.",
   },
 ];
+
+/**
+ * Accepted card brand badges, drawn locally as simple nominative marks.
+ * No external assets; colours are the brands' recognisable acceptance colours.
+ */
+function CardBrandBadges() {
+  const badge =
+    "flex h-6 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-border bg-white";
+  return (
+    <span className="mt-3 flex flex-wrap gap-1.5">
+      <span className="sr-only">Visa, Mastercard, American Express and Interac accepted.</span>
+      <span aria-hidden className={badge} title="Visa">
+        <span className="text-[11px] font-bold italic tracking-wide text-[#1a1f71]">VISA</span>
+      </span>
+      <span aria-hidden className={badge} title="Mastercard">
+        <svg viewBox="0 0 32 20" className="h-4 w-7" role="presentation">
+          <circle cx="12" cy="10" r="7" fill="#eb001b" />
+          <circle cx="20" cy="10" r="7" fill="#f79e1b" fillOpacity="0.85" />
+        </svg>
+      </span>
+      <span
+        aria-hidden
+        className={`${badge} border-[#2e77bc] bg-[#2e77bc]`}
+        title="American Express"
+      >
+        <span className="text-[9px] font-bold tracking-wide text-white">AMEX</span>
+      </span>
+      <span aria-hidden className={`${badge} flex-col`} title="Interac">
+        <span className="text-[8px] font-bold leading-none tracking-wide text-black">INTERAC</span>
+        <span className="mt-0.5 h-[3px] w-7 bg-[#ffcb05]" />
+      </span>
+    </span>
+  );
+}
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -42,7 +73,7 @@ export const Route = createFileRoute("/checkout")({
 
 function Checkout() {
   const { cart, subtotal } = useStore();
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("renpay");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("card");
   const [previewNotice, setPreviewNotice] = useState<string | null>(null);
   const selectedMethod = PAYMENT_METHODS.find((m) => m.id === paymentMethod) ?? PAYMENT_METHODS[0]!;
   return (
@@ -125,20 +156,20 @@ function Checkout() {
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="text-sm font-medium">{method.title}</span>
-                        <span
-                          aria-hidden
-                          className={
-                            method.id === "renpay"
-                              ? "text-sm font-semibold tracking-tight text-ink"
-                              : "eyebrow text-muted-foreground"
-                          }
-                        >
-                          {method.mark}
-                        </span>
+                        {method.id === "renpay" ? (
+                          /* RenPay logo goes here when supplied; wordmark text is the placeholder. */
+                          <span
+                            aria-hidden
+                            className="text-sm font-semibold tracking-tight text-ink"
+                          >
+                            RenPay
+                          </span>
+                        ) : null}
                       </span>
                       <span className="mt-1 block text-sm text-muted-foreground">
                         {method.description}
                       </span>
+                      {method.id === "card" ? <CardBrandBadges /> : null}
                       {method.id === "renpay" ? (
                         <span className="mt-2 block text-xs text-muted-foreground">
                           By Renda. No card details to enter.
