@@ -176,9 +176,9 @@ function Checkout() {
                           </span>
                           <span className="mt-3 flex items-center gap-3 border-t border-dashed border-border pt-3">
                             <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                              Option 1
+                              Option 3
                             </span>
-                            <RenPayLogo idea={1} className="h-6 w-auto shrink-0" />
+                            <RenPayLogo idea={3} className="h-6 w-auto shrink-0" />
                           </span>
                         </>
                       ) : null}

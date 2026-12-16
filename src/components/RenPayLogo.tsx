@@ -3,7 +3,7 @@
  * external asset, not a copy of any existing mark).
  *
  * Custom R shapes for the house to choose between. Checkout currently
- * shows idea 5 (Lowercase r) at the top and idea 1 (Loop) at the
+ * shows idea 5 (Lowercase r) at the top and idea 3 (Folded) at the
  * bottom; the other ideas are retained here for later. The R does not have
  * to be a literal letter, just a shape that reads as one: thick strokes,
  * round caps, orange, paired with "enPay" in Poppins semibold (the site's
