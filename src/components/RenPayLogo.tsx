@@ -1,8 +1,9 @@
 /**
  * RenPay logo: the word written out in a very rounded bold font
- * (Fredoka SemiBold, loaded in __root), "Ren" in RenPay orange and
- * "Pay" in ink. Direction set by the house 2026-12-15, replacing the
- * R-mark comparison ideas (kept in git history).
+ * (Baloo 2 Bold, loaded in __root), "Ren" in RenPay orange, "Pay" in
+ * ink, finished with a round orange dot. Direction set by the house
+ * 2026-12-15, replacing the R-mark comparison ideas (kept in git
+ * history); Fredoka was tried first and rejected the same day.
  */
 export function RenPayLogo({ className }: { className?: string }) {
   return (
@@ -11,13 +12,24 @@ export function RenPayLogo({ className }: { className?: string }) {
       aria-label="RenPay"
       className={className}
       style={{
-        fontFamily: "'Fredoka', 'Poppins', Arial, Helvetica, sans-serif",
-        fontWeight: 600,
-        letterSpacing: "-0.01em",
+        fontFamily: "'Baloo 2', 'Poppins', Arial, Helvetica, sans-serif",
+        fontWeight: 700,
+        letterSpacing: "-0.02em",
       }}
     >
       <span style={{ color: "#ff6a00" }}>Ren</span>
       <span style={{ color: "#171717" }}>Pay</span>
+      <span
+        aria-hidden="true"
+        style={{
+          display: "inline-block",
+          width: "0.24em",
+          height: "0.24em",
+          marginLeft: "0.05em",
+          borderRadius: "50%",
+          backgroundColor: "#ff6a00",
+        }}
+      />
     </span>
   );
 }
