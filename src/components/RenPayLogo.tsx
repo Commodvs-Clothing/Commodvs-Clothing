@@ -3,8 +3,8 @@
  * external asset, not a copy of any existing mark).
  *
  * Custom R shapes for the house to choose between. Checkout currently
- * shows idea 1 (Loop) at the top and idea 2 (Arch) at the bottom; ideas
- * 3 to 6 are retained here for later. The R does not have
+ * shows idea 3 (Folded) at the top and idea 4 (Negative space) at the
+ * bottom; the other ideas are retained here for later. The R does not have
  * to be a literal letter, just a shape that reads as one: thick strokes,
  * round caps, orange, paired with "enPay" in Poppins semibold (the site's
  * geometric sans) so each lockup stays legible at checkout size. Whether

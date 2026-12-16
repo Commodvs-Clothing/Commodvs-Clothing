@@ -162,7 +162,7 @@ function Checkout() {
                       <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                         <span className="text-sm font-medium">{method.title}</span>
                         {method.id === "renpay" ? (
-                          <RenPayLogo idea={1} className="h-6 w-auto shrink-0" />
+                          <RenPayLogo idea={3} className="h-6 w-auto shrink-0" />
                         ) : null}
                       </span>
                       <span className="mt-1 block text-sm text-muted-foreground">
@@ -176,9 +176,9 @@ function Checkout() {
                           </span>
                           <span className="mt-3 flex items-center gap-3 border-t border-dashed border-border pt-3">
                             <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                              Option 2
+                              Option 4
                             </span>
-                            <RenPayLogo idea={2} className="h-6 w-auto shrink-0" />
+                            <RenPayLogo idea={4} className="h-6 w-auto shrink-0" />
                           </span>
                         </>
                       ) : null}
