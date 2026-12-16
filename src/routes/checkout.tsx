@@ -1,6 +1,29 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { formatCAD, getProduct } from "@/data/catalog";
 import { lineKey, useStore } from "@/lib/store";
+
+type PaymentMethod = "card" | "renpay";
+
+const PAYMENT_METHODS: {
+  id: PaymentMethod;
+  title: string;
+  description: string;
+  mark: string;
+}[] = [
+  {
+    id: "renpay",
+    title: "Pay with RenPay",
+    description: "Pay from your Renda balance, or scan the QR code in RenPay to approve.",
+    mark: "RenPay",
+  },
+  {
+    id: "card",
+    title: "Pay by card",
+    description: "Debit or credit card.",
+    mark: "Card",
+  },
+];
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -19,6 +42,9 @@ export const Route = createFileRoute("/checkout")({
 
 function Checkout() {
   const { cart, subtotal } = useStore();
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("renpay");
+  const [previewNotice, setPreviewNotice] = useState<string | null>(null);
+  const selectedMethod = PAYMENT_METHODS.find((m) => m.id === paymentMethod) ?? PAYMENT_METHODS[0]!;
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
       <p className="eyebrow text-muted-foreground">Preview Checkout</p>
@@ -61,16 +87,101 @@ function Checkout() {
               );
             })}
           </ul>
-          <div className="mt-6 flex justify-between text-sm">
-            <span>Subtotal</span>
-            <span>{formatCAD(subtotal)} CAD</span>
+          <fieldset className="mt-12">
+            <legend className="eyebrow text-muted-foreground">Payment Method</legend>
+            <div
+              className="mt-4 grid gap-3 sm:grid-cols-2"
+              role="radiogroup"
+              aria-label="Payment method"
+            >
+              {PAYMENT_METHODS.map((method) => {
+                const selected = paymentMethod === method.id;
+                return (
+                  <label
+                    key={method.id}
+                    className={`flex cursor-pointer items-start gap-3 border p-5 transition-colors ${
+                      selected ? "border-ink bg-card" : "border-border bg-paper hover:border-ink/50"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value={method.id}
+                      checked={selected}
+                      onChange={() => {
+                        setPaymentMethod(method.id);
+                        setPreviewNotice(null);
+                      }}
+                      className="peer sr-only"
+                    />
+                    <span
+                      aria-hidden
+                      className={`mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-4 ${
+                        selected ? "border-ink" : "border-input"
+                      }`}
+                    >
+                      {selected ? <span className="h-2 w-2 rounded-full bg-ink" /> : null}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-sm font-medium">{method.title}</span>
+                        <span
+                          aria-hidden
+                          className={
+                            method.id === "renpay"
+                              ? "text-sm font-semibold tracking-tight text-ink"
+                              : "eyebrow text-muted-foreground"
+                          }
+                        >
+                          {method.mark}
+                        </span>
+                      </span>
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {method.description}
+                      </span>
+                      {method.id === "renpay" ? (
+                        <span className="mt-2 block text-xs text-muted-foreground">
+                          By Renda. No card details to enter.
+                        </span>
+                      ) : null}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+          <div className="mt-10 border-t border-border pt-6">
+            <div className="flex justify-between text-sm">
+              <span>Subtotal</span>
+              <span>{formatCAD(subtotal)} CAD</span>
+            </div>
+            <div className="mt-2 flex justify-between text-sm">
+              <span className="text-muted-foreground">Payment method</span>
+              <span>{selectedMethod.title}</span>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Shipping and taxes are not calculated in this preview.
+            </p>
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Shipping and taxes are not calculated in this preview.
-          </p>
-          <button disabled className="btn btn-solid mt-8 w-full">
-            Payment Not Yet Connected
+          <button
+            type="button"
+            className="btn btn-solid mt-8 w-full"
+            onClick={() =>
+              setPreviewNotice(
+                `Preview only. You selected ${selectedMethod.title}. No order has been placed and no payment taken.`,
+              )
+            }
+          >
+            {selectedMethod.title} (Preview)
           </button>
+          {previewNotice ? (
+            <p
+              role="status"
+              className="body-copy mt-4 border border-border bg-card p-5 text-muted-foreground"
+            >
+              {previewNotice}
+            </p>
+          ) : null}
           <Link to="/shop/$slug" params={{ slug: "outerwear" }} className="cta mt-8">
             Continue Exploring <span aria-hidden>&gt;</span>
           </Link>
