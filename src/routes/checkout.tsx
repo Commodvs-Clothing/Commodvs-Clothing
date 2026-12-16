@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { RenPayLogo } from "@/components/RenPayLogo";
 import { formatCAD, getProduct } from "@/data/catalog";
 import { lineKey, useStore } from "@/lib/store";
 
@@ -161,13 +162,11 @@ function Checkout() {
                       <span className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="text-sm font-medium">{method.title}</span>
                         {method.id === "renpay" ? (
-                          /* RenPay logo goes here when supplied; wordmark text is the placeholder. */
-                          <span
-                            aria-hidden
-                            className="text-sm font-semibold tracking-tight text-ink"
-                          >
-                            RenPay
-                          </span>
+                          <RenPayLogo
+                            variant="r"
+                            label="RenPay logo, option A: orange artsy R"
+                            className="h-6 w-auto shrink-0"
+                          />
                         ) : null}
                       </span>
                       <span className="mt-1 block text-sm text-muted-foreground">
@@ -175,9 +174,21 @@ function Checkout() {
                       </span>
                       {method.id === "card" ? <CardBrandBadges /> : null}
                       {method.id === "renpay" ? (
-                        <span className="mt-2 block text-xs text-muted-foreground">
-                          By Renda. No card details to enter.
-                        </span>
+                        <>
+                          <span className="mt-2 block text-xs text-muted-foreground">
+                            By Renda. No card details to enter.
+                          </span>
+                          <span className="mt-3 flex items-center gap-3 border-t border-dashed border-border pt-3">
+                            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                              Option B
+                            </span>
+                            <RenPayLogo
+                              variant="ren"
+                              label="RenPay logo, option B: orange artsy Ren"
+                              className="h-5 w-auto shrink-0"
+                            />
+                          </span>
+                        </>
                       ) : null}
                     </span>
                   </label>
