@@ -1,10 +1,9 @@
 /**
- * RenPay logo: the word written out in a very rounded bold font
- * (Nunito Black, loaded in __root), "Ren" in RenPay orange, "Pay" in
- * ink, no trailing dot (removed 2026-12-15). Direction set by the
- * house 2026-12-15, replacing the R-mark comparison ideas (kept in
- * git history); Fredoka and Baloo 2 were tried and rejected the same
- * day.
+ * RenPay logo: the word written out in Outfit Bold (loaded in
+ * __root), chosen by the house 2026-12-15 from a 24-option sheet
+ * (option 18) after Fredoka, Baloo 2 and Nunito Black were tried
+ * and rejected the same day. "Ren" in RenPay orange, "Pay" in ink,
+ * no trailing dot (removed 2026-12-15).
  */
 export function RenPayLogo({ className }: { className?: string }) {
   return (
@@ -13,8 +12,8 @@ export function RenPayLogo({ className }: { className?: string }) {
       aria-label="RenPay"
       className={className}
       style={{
-        fontFamily: "'Nunito', 'Poppins', Arial, Helvetica, sans-serif",
-        fontWeight: 900,
+        fontFamily: "'Outfit', 'Poppins', Arial, Helvetica, sans-serif",
+        fontWeight: 700,
         letterSpacing: "-0.02em",
       }}
     >
