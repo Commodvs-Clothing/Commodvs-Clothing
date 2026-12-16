@@ -27,15 +27,19 @@ const PAYMENT_METHODS: {
  * No external assets; colours are the brands' recognisable acceptance colours.
  */
 function CardBrandBadges() {
+  // No background/border colour in the base: a second bg-* class would not
+  // reliably override it (stylesheet order decides, not class order), which
+  // left the white AMEX text on a white badge.
   const badge =
-    "flex h-6 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-border bg-white";
+    "flex h-6 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border";
+  const lightBadge = `${badge} border-border bg-white`;
   return (
     <span className="mt-3 flex flex-wrap gap-1.5">
       <span className="sr-only">Visa, Mastercard, American Express and Interac accepted.</span>
-      <span aria-hidden className={badge} title="Visa">
+      <span aria-hidden className={lightBadge} title="Visa">
         <span className="text-[11px] font-bold italic tracking-wide text-[#1a1f71]">VISA</span>
       </span>
-      <span aria-hidden className={badge} title="Mastercard">
+      <span aria-hidden className={lightBadge} title="Mastercard">
         <svg viewBox="0 0 32 20" className="h-4 w-7" role="presentation">
           <circle cx="12" cy="10" r="7" fill="#eb001b" />
           <circle cx="20" cy="10" r="7" fill="#f79e1b" fillOpacity="0.85" />
@@ -48,7 +52,7 @@ function CardBrandBadges() {
       >
         <span className="text-[9px] font-bold tracking-wide text-white">AMEX</span>
       </span>
-      <span aria-hidden className={`${badge} flex-col`} title="Interac">
+      <span aria-hidden className={`${lightBadge} flex-col`} title="Interac">
         <span className="text-[8px] font-bold leading-none tracking-wide text-black">INTERAC</span>
         <span className="mt-0.5 h-[3px] w-7 bg-[#ffcb05]" />
       </span>
