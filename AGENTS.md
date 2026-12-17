@@ -51,3 +51,7 @@
 - No em dashes in user-facing copy. Real existing photos only, no AI images.
 - Prices and specifications are illustrative until the house confirms them.
   Do not present unconfirmed shipping, returns or legal policy as final.
+- RenPay logo (official 2026-12-16): Option A in Satoshi Black 900,
+  Ren orange #ff6a00, Pay ink, orange smile arc under Ren only, no
+  dot, no arrowhead. Short form/favicon A6 smile alone on ink tile
+  (RenPayMark, public/renpay-mark.svg). Site favicon stays CMDS.
