@@ -1,7 +1,7 @@
 /**
  * RenPay logo, official from 2026-12-16: Option A in Satoshi.
- * Satoshi Black (900), self-hosted in styles.css, is the closest
- * weight match to the Outfit Bold it replaced. "Ren" in RenPay
+ * Satoshi Bold (700), self-hosted in styles.css, as shown on the
+ * comparison sheet (Black 900 read too thick live). "Ren" in RenPay
  * orange, "Pay" in ink, with an orange smile arc under "Ren" only.
  * No trailing dot and no arrowhead: the arc underlines the name
  * rather than sweeping the whole word, which keeps it clear of
@@ -19,7 +19,7 @@ export function RenPayLogo({ className }: { className?: string }) {
         position: "relative",
         display: "inline-block",
         fontFamily: "'Satoshi', 'Poppins', Arial, Helvetica, sans-serif",
-        fontWeight: 900,
+        fontWeight: 700,
         letterSpacing: "-0.02em",
         lineHeight: 1,
         whiteSpace: "nowrap",
