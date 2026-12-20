@@ -1,8 +1,8 @@
 /**
- * RenPay logo, official from 2026-12-16: Option A in Satoshi.
+ * RenPay logo, official from 2026-12-16, colour finalised 2026-12-20: Option A in Satoshi.
  * Satoshi Bold (700), self-hosted in styles.css, as shown on the
- * comparison sheet (Black 900 read too thick live). "Ren" in RenPay
- * orange, "Pay" in ink, with an orange smile arc under "Ren" only.
+ * comparison sheet (Black 900 read too thick live). "Ren" in burnt
+ * orange #C2410C, "Pay" in ink, with a burnt orange smile arc under "Ren" only.
  * No trailing dot and no arrowhead: the arc underlines the name
  * rather than sweeping the whole word, which keeps it clear of
  * Amazon's smile. Short form / favicon is A6, the smile alone on
@@ -26,7 +26,7 @@ export function RenPayLogo({ className }: { className?: string }) {
         paddingBottom: "0.24em",
       }}
     >
-      <span style={{ color: "#ff6a00" }}>Ren</span>
+      <span style={{ color: "#C2410C" }}>Ren</span>
       <span style={{ color: "#171717" }}>Pay</span>
       <svg
         aria-hidden
@@ -45,7 +45,7 @@ export function RenPayLogo({ className }: { className?: string }) {
         <path
           d="M6 4 Q52 30 98 4"
           fill="none"
-          stroke="#ff6a00"
+          stroke="#C2410C"
           strokeWidth="9"
           strokeLinecap="round"
         />
@@ -78,7 +78,7 @@ export function RenPayMark({ size = 32 }: { size?: number }) {
         <path
           d="M14 14 Q100 84 186 14"
           fill="none"
-          stroke="#ff6a00"
+          stroke="#C2410C"
           strokeWidth="28"
           strokeLinecap="round"
         />
